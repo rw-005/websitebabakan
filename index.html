@@ -1234,6 +1234,7 @@ body.di-obrolan main{padding-bottom:0;}
 
       <!-- TAB 8: UPDATE KAS -->
       <div id="panel-tab-keuangan" class="admin-panel-content hidden space-y-4">
+        <p class="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">Kas RW 05, RT 001, RT 002, dan RT 003 diambil otomatis dari aplikasi Keuangan RW/RT, dan Bina Taruna dari aplikasi Kas Bintar. Catat di aplikasi itu, tidak perlu diisi lagi di sini.</p>
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
           <h4 class="font-bold text-xs uppercase tracking-wider text-emerald-800">Posisi Kas Unit</h4>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -1272,6 +1273,7 @@ body.di-obrolan main{padding-bottom:0;}
 
       <!-- TAB: RINCIAN KAS (TRANSAKSI) -->
       <div id="panel-tab-transaksi" class="admin-panel-content hidden space-y-4">
+        <p class="text-xs text-slate-700 bg-emerald-50 border border-emerald-200 rounded-xl p-3">Kas RW 05, RT 001, RT 002, dan RT 003 diambil otomatis dari aplikasi Keuangan RW/RT, dan Bina Taruna dari aplikasi Kas Bintar. Catat di aplikasi itu, tidak perlu diisi lagi di sini.</p>
         <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
           <h4 class="font-bold text-xs uppercase tracking-wider text-emerald-800">Catat Transaksi Kas</h4>
           <form onsubmit="tambahTransaksi(event)" class="space-y-3">
@@ -2126,6 +2128,7 @@ body.di-obrolan main{padding-bottom:0;}
             }
             renderSemua();
             muatRekapPenduduk();
+            muatKeuangan();
             if (icon) icon.classList.remove('animate-spin');
             if (tampilkanPesan) alert('Data portal telah sinkron dengan server!');
           })
@@ -3276,6 +3279,34 @@ if (elHp) elHp.textContent = portalData.marquee;
       if (tabId === 'tab-kabar-adm') renderAdminKabar();
     }
 
+    // ===== KAS OTOMATIS DARI APLIKASI KEUANGAN =====
+    var kasOtomatis = null;
+
+    function muatKeuangan() {
+      if (typeof google === 'undefined' || !google.script || !google.script.run) return;
+      google.script.run.withSuccessHandler(function(d) {
+        if (!d || !Array.isArray(d.kas)) return;
+        kasOtomatis = d;
+        renderKeuangan();
+      }).withFailureHandler(function() {}).penduduk('keuangan', {}, '');
+    }
+
+    function daftarKas() {
+      var a = portalData.keuangan || [];
+      if (!kasOtomatis) return a;
+      var ada = kasOtomatis.kas.map(function(k) {
+        var b1 = labelBulan((k.awal || kasOtomatis.awal).slice(0, 7)), b2 = labelBulan((k.akhir || kasOtomatis.akhir).slice(0, 7));
+        return { unit: k.unit, periode: b1 === b2 ? b1 : b1 + ' s.d. ' + b2, masuk: formatRupiah(k.masuk), keluar: formatRupiah(k.keluar), setoran: k.setoran ? formatRupiah(k.setoran) : '', saldo: formatRupiah(k.saldo) };
+      });
+      return ada.concat(a.filter(function(k) { return !kasOtomatis.kas.some(function(o) { return o.unit === k.unit; }); }));
+    }
+
+    function daftarTransaksi() {
+      var a = portalData.transaksi || [];
+      if (!kasOtomatis) return a;
+      return kasOtomatis.transaksi.concat(a.filter(function(t) { return !kasOtomatis.kas.some(function(o) { return o.unit === t.unit; }); }));
+    }
+
     function renderKeuangan() {
       var filterEl = document.getElementById('filter-keuangan');
       var f = filterEl ? filterEl.value : 'Semua';
@@ -3283,8 +3314,8 @@ if (elHp) elHp.textContent = portalData.marquee;
       if (!con) return;
       con.innerHTML = '';
       var list = (f === 'Semua') 
-        ? (portalData.keuangan || []) 
-        : (portalData.keuangan || []).filter(function(k) { return k.unit === f; });
+        ? daftarKas()
+        : daftarKas().filter(function(k) { return k.unit === f; });
 
       list.forEach(function(k) {
         con.innerHTML += 
@@ -3298,6 +3329,7 @@ if (elHp) elHp.textContent = portalData.marquee;
               '<div class="space-y-2 text-xs">' +
                 '<div class="flex justify-between py-1 border-b"><span class="text-slate-500">Pemasukan:</span><span class="font-bold text-emerald-700">' + esc((k.masuk || 'Rp 0')) + '</span></div>' +
                 '<div class="flex justify-between py-1 border-b"><span class="text-slate-500">Pengeluaran:</span><span class="font-bold text-rose-600">' + esc((k.keluar || 'Rp 0')) + '</span></div>' +
+                (k.setoran ? '<div class="flex justify-between py-1 border-b"><span class="text-slate-500">Setoran ke RW:</span><span class="font-bold text-rose-600">' + esc(k.setoran) + '</span></div>' : '') +
                 '<div class="flex justify-between py-1.5 bg-emerald-50 px-2.5 rounded-xl border border-emerald-100"><span class="font-bold text-emerald-900">Sisa Saldo:</span><span class="font-extrabold text-emerald-800">' + esc((k.saldo || 'Rp 0')) + '</span></div>' +
               '</div>' +
             '</div>' +
@@ -3344,7 +3376,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       var fEl = document.getElementById('filter-keuangan');
       var f = fEl ? fEl.value : 'Semua';
 
-      var list = portalData.transaksi.filter(function(t) { return f === 'Semua' || t.unit === f; });
+      var list = daftarTransaksi().filter(function(t) { return f === 'Semua' || t.unit === f; });
       list = list.slice().sort(function(a, b) { return String(b.tanggal).localeCompare(String(a.tanggal)); });
 
       if (!list.length) {
@@ -6796,6 +6828,7 @@ var _pindahHalamanAsli = pindahHalaman;
 pindahHalaman = function(id, isBackAction) {
   _pindahHalamanAsli(id, isBackAction);
   if (id === 'warga') muatDaftarWarga();
+  if (id === 'keuangan') muatKeuangan();
   updateBottomNav(id);
 };
 // Pindahkan blok ke halaman menu saat di HP, kembalikan saat di laptop

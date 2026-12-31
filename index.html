@@ -3,11 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#143F2C">
   <title>Portal Resmi Warga RW 05 Babakan Tengah</title>
   
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -50,9 +51,17 @@
     })();
   </script>
   <script>
+    function warnaTema(n) {
+      var h = {};
+      [50,100,200,300,400,500,600,700,800,900,950].forEach(function(k) {
+        h[k] = 'rgb(var(--' + n + '-' + k + ') / <alpha-value>)';
+      });
+      return h;
+    }
     tailwind.config = {
       theme: {
         extend: {
+          colors: { emerald: warnaTema('em'), slate: warnaTema('sl'), amber: warnaTema('am'), sky: warnaTema('sk') },
           fontFamily: {
             sans: ['"Plus Jakarta Sans"', 'sans-serif'],
           }
@@ -71,19 +80,83 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .tap { transition: transform .12s; }
 .tap:active { transform: scale(.93); }
-.bn-btn { color: #475569; }
+.bn-btn { color: #4F4C3E; }
 .bn-btn .bn-ikon { display:flex; align-items:center; justify-content:center; width:44px; height:26px; border-radius:999px; transition: background .2s; }
-.bn-btn.aktif { color: #047857; }
-.bn-btn.aktif .bn-ikon { background: #d1fae5; }
+.bn-btn.aktif { color: #143F2C; }
+.bn-btn.aktif .bn-ikon { background: #DFE8DC; }
 .bn-btn.aktif span.bn-teks { font-weight: 800; }
 #sheet-menu { transform: translateY(100%); transition: transform .28s ease; }
 #sheet-menu.buka { transform: translateY(0); }
-  </style>
+/* ===== TEMA HIJAU TUA & KREM ===== */
+:root{--em-50:240 244 238;--em-100:223 232 220;--em-200:195 211 191;--em-300:157 184 155;--em-400:111 151 117;--em-500:71 120 90;--em-600:44 97 71;--em-700:29 79 56;--em-800:20 63 44;--em-900:14 48 34;--em-950:8 31 22;--sl-50:249 246 238;--sl-100:241 236 223;--sl-200:229 222 204;--sl-300:208 199 176;--sl-400:119 113 89;--sl-500:103 98 80;--sl-600:79 76 62;--sl-700:59 58 48;--sl-800:42 43 36;--sl-900:27 33 27;--sl-950:16 20 16;--am-50:250 244 234;--am-100:242 229 210;--am-200:227 203 169;--am-300:211 174 128;--am-400:196 147 90;--am-500:174 120 64;--am-600:147 92 44;--am-700:122 74 34;--am-800:97 58 27;--am-900:75 45 22;--am-950:44 26 12;--sk-50:239 244 242;--sk-100:221 232 229;--sk-200:194 213 209;--sk-300:155 185 180;--sk-400:110 150 146;--sk-500:78 123 120;--sk-600:59 102 100;--sk-700:47 84 83;--sk-800:38 67 67;--sk-900:29 53 53;--sk-950:17 33 33;}
+/* Panel admin tetap memakai warna semula */
+#modal-admin,#modal-alert-saran{--em-50:236 253 245;--em-100:209 250 229;--em-200:167 243 208;--em-300:110 231 183;--em-400:52 211 153;--em-500:16 185 129;--em-600:5 150 105;--em-700:4 120 87;--em-800:6 95 70;--em-900:6 78 59;--em-950:2 44 34;--sl-50:248 250 252;--sl-100:241 245 249;--sl-200:226 232 240;--sl-300:203 213 225;--sl-400:148 163 184;--sl-500:100 116 139;--sl-600:71 85 105;--sl-700:51 65 85;--sl-800:30 41 59;--sl-900:15 23 42;--sl-950:2 6 23;--am-50:255 251 235;--am-100:254 243 199;--am-200:253 230 138;--am-300:252 211 77;--am-400:251 191 36;--am-500:245 158 11;--am-600:217 119 6;--am-700:180 83 9;--am-800:146 64 14;--am-900:120 53 15;--am-950:69 26 3;--sk-50:240 249 255;--sk-100:224 242 254;--sk-200:186 230 253;--sk-300:125 211 252;--sk-400:56 189 248;--sk-500:14 165 233;--sk-600:2 132 199;--sk-700:3 105 161;--sk-800:7 89 133;--sk-900:12 74 110;--sk-950:8 47 73;}
+body{background-color:rgb(var(--sl-50));}
+main h1,main h2,#sheet-menu h3,.judul-klasik{font-family:Lora,Georgia,serif;font-weight:700!important;letter-spacing:-.01em;text-wrap:balance;}
+main .rounded-3xl{border-radius:18px;}
+main .shadow-sm{box-shadow:0 1px 2px rgb(14 48 34/.05),0 6px 20px -12px rgb(14 48 34/.18);}
+main .text-\[10px\]{font-size:11px;}
+main .text-\[11px\]{font-size:12px;}
+main .page-content button:focus-visible,header button:focus-visible{outline:2px solid rgb(var(--em-500));outline-offset:2px;}
+header .tab-btn{color:rgb(var(--em-100));}
+header .tab-btn:hover{color:#fff;background:rgb(255 255 255/.08);}
+header .tab-btn.bg-emerald-700{background:rgb(var(--sl-50));color:rgb(var(--em-800));}
+#page-beranda{margin-top:-1.5rem;}
+.hero{position:relative;width:100vw;margin-left:calc(50% - 50vw);background:rgb(var(--em-900));color:#fff;overflow:hidden;}
+.hero-foto{position:relative;height:64vw;max-height:340px;background:rgb(var(--em-950));}
+.hero-foto::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(to top,rgb(var(--em-900)),rgb(var(--em-900)/0));pointer-events:none;}
+#view-hero-judul{text-wrap:wrap;}
+#view-hero-judul span{color:rgb(var(--em-300));}
+.panel-layanan{position:relative;margin-top:-3.25rem!important;}
+@media(min-width:1024px){
+  .hero-foto{position:absolute;inset:0 0 0 46%;height:auto;max-height:none;}
+  .hero-foto::after{inset:0 auto 0 0;width:28%;height:auto;background:linear-gradient(to right,rgb(var(--em-900)),rgb(var(--em-900)/0));}
+}
+main button.bg-slate-900,main a.bg-slate-900{background-color:rgb(var(--em-800));}
+main button.bg-slate-900:hover,main a.bg-slate-900:hover{background-color:rgb(var(--em-900));}
+@media(max-width:639px){#page-statistik table th,#page-statistik table td,#blok-penduduk table th,#blok-penduduk table td{padding-left:7px;padding-right:7px;}}
+@media(prefers-reduced-motion:reduce){.marquee-track{animation-duration:60s;}}
+/* ===== OBROLAN WARGA ===== */
+.obrolan{display:flex;flex-direction:column;background:rgb(var(--sl-100));margin:-1.5rem -1rem 0;height:calc(100dvh - 11.6rem);min-height:380px;overflow:hidden;}
+.obrolan-kepala{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:#fff;border-bottom:1px solid rgb(var(--sl-200));}
+.obrolan-logo{flex:none;width:42px;height:42px;border-radius:50%;background:rgb(var(--em-100));color:rgb(var(--em-700));display:grid;place-items:center;font-size:1.5rem;}
+.obrolan-isi{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:.75rem .75rem 1rem;display:flex;flex-direction:column;gap:.2rem;}
+.ob-tgl{align-self:center;background:#fff;color:rgb(var(--sl-500));font-size:12px;font-weight:600;padding:.2rem .75rem;border-radius:99px;margin:.7rem 0 .4rem;}
+.ob{max-width:82%;align-self:flex-start;background:#fff;border-radius:4px 16px 16px 16px;padding:.45rem .7rem .35rem;margin-top:.35rem;box-shadow:0 1px 1px rgb(14 48 34/.08);}
+.ob.saya{align-self:flex-end;background:rgb(var(--em-100));border-radius:16px 4px 16px 16px;}
+.ob-nama{font-size:13px;font-weight:700;line-height:1.35;}
+.ob-nama small{font-size:11px;font-weight:600;color:rgb(var(--sl-500));}
+.ob-kutip{border-left:3px solid rgb(var(--em-500));background:rgb(var(--em-700)/.07);border-radius:4px 8px 8px 4px;padding:.25rem .55rem;margin:.25rem 0;font-size:12.5px;color:rgb(var(--sl-600));}
+.ob-kutip b{display:block;color:rgb(var(--em-700));}
+.ob-kutip span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ob-pesan{font-size:15px;line-height:1.45;color:rgb(var(--sl-900));white-space:pre-line;overflow-wrap:anywhere;}
+.ob-foto{display:block;margin:.25rem 0;border-radius:10px;overflow:hidden;}
+.ob-foto img{display:block;width:100%;max-width:260px;max-height:260px;object-fit:cover;}
+.ob-kaki{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;font-size:11px;color:rgb(var(--sl-500));margin-top:.1rem;}
+.ob-balas{font-weight:700;font-size:12px;color:rgb(var(--em-700));margin-right:auto;padding:.35rem .5rem .35rem 0;cursor:pointer;}
+.obrolan-ketik{background:#fff;border-top:1px solid rgb(var(--sl-200));padding:.5rem .6rem .6rem;}
+.obrolan-pita:not(.hidden){display:flex;align-items:center;gap:.6rem;font-size:13px;color:rgb(var(--em-900));background:rgb(var(--em-50));border-radius:10px;padding:.35rem .35rem .35rem .75rem;margin-bottom:.45rem;}
+.obrolan-silang{flex:none;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;}
+.obrolan-siapa{display:flex;align-items:center;gap:.6rem;padding:0 .3rem .4rem;}
+.obrolan-siapa input,.obrolan-siapa select{font-size:14px;font-weight:600;color:rgb(var(--em-800));background:transparent;border:0;border-bottom:1px solid rgb(var(--sl-300));padding:.3rem 0;border-radius:0;outline-offset:3px;}
+.obrolan-siapa input{width:100%;}
+.obrolan-siapa input::placeholder{color:rgb(var(--sl-400));font-weight:500;}
+.obrolan-baris{display:flex;align-items:flex-end;gap:.45rem;}
+.obrolan-ikon{flex:none;width:44px;height:44px;display:grid;place-items:center;font-size:1.5rem;color:rgb(var(--sl-500));cursor:pointer;border-radius:50%;}
+.obrolan-ikon:focus-within{outline:2px solid rgb(var(--em-500));}
+.obrolan-baris textarea{flex:1;min-width:0;resize:none;font-size:16px;line-height:1.4;max-height:130px;padding:.65rem .95rem;border-radius:22px;border:1px solid rgb(var(--sl-200));background:rgb(var(--sl-50));color:rgb(var(--sl-900));}
+.obrolan-baris textarea:focus{outline:2px solid rgb(var(--em-500));outline-offset:-1px;}
+.obrolan-kirim{flex:none;width:44px;height:44px;border-radius:50%;background:rgb(var(--em-700));color:#fff;display:grid;place-items:center;font-size:1.25rem;cursor:pointer;}
+.obrolan-kirim:disabled{opacity:.45;}
+body.di-obrolan footer{display:none;}
+body.di-obrolan main{padding-bottom:0;}
+@media(min-width:640px){.obrolan{margin:0 auto;max-width:760px;border:1px solid rgb(var(--sl-200));border-radius:18px;height:calc(100dvh - 15rem);}.ob{max-width:70%;}}
+</style>
 </head>
-<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between pb-24 xl:pb-16 selection:bg-emerald-600 selection:text-white">
+<body class="text-slate-800 antialiased min-h-screen flex flex-col justify-between selection:bg-emerald-600 selection:text-white">
 
   <!-- Top Bar -->
-  <div class="bg-emerald-800 text-white text-[11px] py-1.5 px-4 font-medium border-b border-emerald-900 relative z-50">
+  <div class="hidden sm:block bg-emerald-950 text-white text-[11px] py-1.5 px-4 font-medium border-b border-emerald-900 relative z-50">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
       <div class="flex items-center gap-2">
         <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -96,12 +169,12 @@
   </div>
 
   <!-- Header Navigasi -->
-  <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+  <header class="sticky top-0 z-50 bg-emerald-800 text-white border-b border-emerald-900">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 min-h-[4rem] py-2 flex items-center justify-between gap-2 lg:gap-4">
       
       <div class="flex items-center gap-2 shrink-0">
-        <button type="button" id="btn-back" onclick="kembaliHalamanSebelumnya()" title="Kembali" class="hidden p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition flex items-center justify-center active:scale-95 cursor-pointer">
-          <i class="ph ph-arrow-left text-base font-bold text-emerald-800"></i>
+        <button type="button" id="btn-back" onclick="kembaliHalamanSebelumnya()" title="Kembali" class="hidden p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition flex items-center justify-center active:scale-95 cursor-pointer">
+          <i class="ph ph-arrow-left text-base font-bold"></i>
         </button>
 
         <div class="flex items-center gap-2 sm:gap-2.5 cursor-pointer shrink-0" onclick="pindahHalaman('beranda')">
@@ -115,10 +188,10 @@
           </div>
           <div>
             <div class="flex items-center gap-1">
-              <span class="font-extrabold text-xs sm:text-base text-slate-900 tracking-tight uppercase whitespace-nowrap">Babakan Tengah</span>
-              <span class="px-1.5 py-0.2 rounded-full text-[9px] font-extrabold uppercase bg-emerald-100 text-emerald-800 border border-emerald-300">RW 05</span>
+              <span class="judul-klasik text-base sm:text-lg text-white whitespace-nowrap">Babakan Tengah</span>
+              <span class="px-1.5 py-0.2 rounded-full text-[10px] font-bold bg-white/15 text-emerald-100">RW 05</span>
             </div>
-            <span class="text-[10px] text-slate-500 font-medium hidden md:block">RT 01 • RT 02 • RT 03 • Bina Taruna</span>
+            <span class="text-[11px] text-emerald-200 font-medium hidden md:block">RT 01 • RT 02 • RT 03 • Bina Taruna</span>
           </div>
         </div>
       </div>
@@ -138,18 +211,18 @@
         <button type="button" onclick="pindahHalaman('kabar')" id="btn-kabar" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Kabar Warga</button>
         <button type="button" onclick="pindahHalaman('lapak')" id="btn-lapak" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Lapak Warga</button>
         <button type="button" onclick="pindahHalaman('surat')" id="btn-surat" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Layanan Surat</button>
-        <button type="button" onclick="pindahHalaman('aspirasi')" id="btn-aspirasi" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Saran & Aduan</button>
+        <button type="button" onclick="pindahHalaman('aspirasi')" id="btn-aspirasi" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Obrolan Warga</button>
       </nav>
 
       <!-- Tombol Aksi Kanan -->
       <div class="flex items-center gap-1.5 shrink-0 relative z-20">
-        <button type="button" onclick="sinkronkanData(true)" id="btn-sync" title="Segarkan Data" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-emerald-950 bg-emerald-300 hover:bg-emerald-400 border border-emerald-400 transition flex items-center gap-1 active:scale-95 cursor-pointer">
+        <button type="button" onclick="sinkronkanData(true)" id="btn-sync" title="Segarkan Data" class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold text-white bg-white/10 hover:bg-white/20 transition flex items-center gap-1 active:scale-95 cursor-pointer">
           <i id="icon-sync" class="ph ph-arrows-clockwise text-sm font-bold"></i>
           <span class="hidden sm:inline">Update</span>
         </button>
 
-        <button type="button" onclick="bukaModalAdmin()" title="Akses Admin" class="relative px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-700 bg-slate-100 border border-slate-300 hover:bg-slate-200 transition flex items-center gap-1 cursor-pointer">
-          <i class="ph ph-shield-check text-sm text-emerald-700"></i>
+        <button type="button" onclick="bukaModalAdmin()" title="Akses Admin" class="relative px-2.5 py-1.5 rounded-lg text-xs font-bold text-white bg-white/10 hover:bg-white/20 transition flex items-center gap-1 cursor-pointer">
+          <i class="ph ph-shield-check text-sm"></i>
           <span class="hidden sm:inline">Admin</span>
           <span id="badge-notif-admin" class="hidden absolute -top-1.5 -right-1.5 w-4 h-4 bg-rose-600 text-white rounded-full text-[9px] font-extrabold flex items-center justify-center animate-bounce">0</span>
         </button>
@@ -174,18 +247,18 @@
       <button type="button" onclick="pindahHalamanMobile('kabar')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-confetti"></i> Kabar Warga</button>
       <button type="button" onclick="pindahHalamanMobile('lapak')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-storefront"></i> Lapak Warga</button>
       <button type="button" onclick="pindahHalamanMobile('surat')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-envelope-open"></i> Layanan Surat</button>
-      <button type="button" onclick="pindahHalamanMobile('aspirasi')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-chat-teardrop-dots"></i> Saran & Pengaduan</button>
+      <button type="button" onclick="pindahHalamanMobile('aspirasi')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-chat-teardrop-dots"></i> Obrolan Warga</button>
       <button type="button" onclick="pindahHalamanMobile('darurat')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 flex items-center gap-2 cursor-pointer"><i class="ph ph-phone-call"></i> Kontak Darurat</button>
     </div>
   </header>
 <!-- INFO WARGA KHUSUS HP -->
-<div class="xl:hidden px-4 pt-3">
-  <div class="bg-white border border-slate-200 rounded-2xl shadow-sm h-9 flex items-center overflow-hidden">
-    <div class="px-3 h-full flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider text-emerald-700 bg-emerald-50 shrink-0 z-10 border-r border-emerald-100">
-      <i class="ph ph-broadcast text-xs animate-pulse"></i><span>INFO</span>
+<div class="xl:hidden">
+  <div class="bg-emerald-900 h-9 flex items-center overflow-hidden">
+    <div class="px-3 h-full flex items-center gap-1.5 text-[11px] font-extrabold tracking-wider text-emerald-100 bg-emerald-900 shrink-0 z-10">
+      <i class="ph ph-broadcast text-sm"></i><span>Info</span>
     </div>
     <div class="overflow-hidden whitespace-nowrap w-full flex items-center">
-      <div id="text-running-hp" class="marquee-track text-[11px] font-semibold text-emerald-800 tracking-wide px-4"></div>
+      <div id="text-running-hp" class="marquee-track text-xs font-medium text-emerald-100 px-4"></div>
     </div>
   </div>
 </div>
@@ -194,54 +267,37 @@
 
     <!-- 1. BERANDA -->
     <section id="page-beranda" class="page-content block space-y-6 sm:space-y-8">
-      <div class="bg-white rounded-3xl border border-slate-200 p-6 sm:p-10 shadow-sm">
-        <div class="grid lg:grid-cols-12 gap-8 items-center">
-          <div class="lg:col-span-7 space-y-4">
-            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold">
-              <i class="ph ph-check-circle text-sm"></i> Portal Resmi Warga RW 05 Babakan Tengah
-            </span>
-            <h1 id="view-hero-judul" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Dari Warga, Oleh Warga, <span class="text-emerald-700">Untuk Warga</span>
-            </h1>
-            <p id="view-hero-desc" class="text-slate-600 text-xs sm:text-base leading-relaxed max-w-2xl">
-              Pusat transparansi kas keuangan, jadwal ronda malam minggu, penyampaian pengumuman warga, dan pengajuan surat pengantar mandiri di lingkungan RT 001, RT 002, RT 003, dan Bina Taruna.
-            </p>
-            <div class="flex flex-wrap gap-2.5 pt-2">
-              <button type="button" onclick="pindahHalaman('pengurus')" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="ph ph-users text-base"></i> Profil Pengurus
-              </button>
-              <button type="button" onclick="pindahHalaman('keuangan')" class="px-4 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="ph ph-wallet text-base"></i> Kas Keuangan
-              </button>
-              <button type="button" onclick="pindahHalaman('bayar')" class="px-4 py-2.5 rounded-xl bg-white border border-emerald-600 text-emerald-800 hover:bg-emerald-50 font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="ph ph-qr-code text-base"></i> Bayar Iuran
-              </button>
-              <button type="button" onclick="pindahHalaman('aspirasi')" class="px-4 py-2.5 rounded-xl bg-white border border-slate-300 text-slate-700 hover:bg-slate-50 font-semibold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="ph ph-chat-teardrop-dots text-base"></i> Pengaduan Warga
-              </button>
-              <button type="button" onclick="pindahHalaman('darurat')" class="px-4 py-2.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-300 hover:bg-rose-100 font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-                <i class="ph ph-phone-call text-base"></i> Kontak Darurat
-              </button>
-            </div>
-          </div>
-
-          <!-- Slide Show -->
-          <div class="lg:col-span-5 order-first lg:order-none">
-            <div class="relative rounded-2xl overflow-hidden shadow-md border border-slate-200 bg-slate-900 h-64 sm:h-72 group">
+      <div class="hero">
+        <div class="hero-foto group">
               <img id="view-hero-img" src="" alt="Foto Beranda" class="w-full h-full object-cover transition-opacity duration-700 ease-in-out">
-              <button type="button" onclick="slideSebelumnya()" class="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/80 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition cursor-pointer">
+              <button type="button" onclick="slideSebelumnya()" class="absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/80 text-white z-10 opacity-0 group-hover:opacity-100 transition cursor-pointer">
                 <i class="ph ph-caret-left text-lg font-bold"></i>
               </button>
-              <button type="button" onclick="slideBerikutnya()" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/80 text-white backdrop-blur-sm opacity-0 group-hover:opacity-100 transition cursor-pointer">
+              <button type="button" onclick="slideBerikutnya()" class="absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-slate-900/50 hover:bg-slate-900/80 text-white z-10 opacity-0 group-hover:opacity-100 transition cursor-pointer">
                 <i class="ph ph-caret-right text-lg font-bold"></i>
               </button>
-              <div id="slide-indicators" class="absolute bottom-3 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-900/60 backdrop-blur-sm"></div>
+        </div>
+        <div class="relative max-w-7xl mx-auto px-5 sm:px-6 pt-1 pb-20 lg:py-20 xl:pb-20">
+          <div class="space-y-4 lg:w-[44%]">
+            <h1 id="view-hero-judul" class="text-[1.6rem] sm:text-4xl lg:text-[2.6rem] text-white leading-tight">
+              Dari Warga, Oleh Warga, <span class="text-emerald-700">Untuk Warga</span>
+            </h1>
+            <p id="view-hero-desc" class="text-emerald-100 text-sm sm:text-base leading-relaxed max-w-xl">
+              Pusat transparansi kas keuangan, jadwal ronda malam minggu, penyampaian pengumuman warga, dan pengajuan surat pengantar mandiri di lingkungan RT 001, RT 002, RT 003, dan Bina Taruna.
+            </p>
+            <div id="slide-indicators" class="flex items-center gap-2 py-1"></div>
+            <div class="flex flex-wrap gap-2.5">
+              <button type="button" onclick="pindahHalaman('bayar')" class="flex bg-slate-50 text-emerald-900 hover:bg-white font-bold min-h-[44px] px-4 rounded-xl text-sm transition items-center gap-2 cursor-pointer"><i class="ph ph-qr-code text-base"></i> Bayar Iuran</button>
+              <button type="button" onclick="pindahHalaman('aspirasi')" class="flex border border-white/30 text-white hover:bg-white/10 font-semibold min-h-[44px] px-4 rounded-xl text-sm transition items-center gap-2 cursor-pointer"><i class="ph ph-chat-teardrop-dots text-base"></i> Obrolan Warga</button>
+              <button type="button" onclick="pindahHalaman('keuangan')" class="hidden sm:flex border border-white/30 text-white hover:bg-white/10 font-semibold min-h-[44px] px-4 rounded-xl text-sm transition items-center gap-2 cursor-pointer"><i class="ph ph-wallet text-base"></i> Kas Keuangan</button>
+              <button type="button" onclick="pindahHalaman('pengurus')" class="hidden sm:flex border border-white/30 text-white hover:bg-white/10 font-semibold min-h-[44px] px-4 rounded-xl text-sm transition items-center gap-2 cursor-pointer"><i class="ph ph-users text-base"></i> Profil Pengurus</button>
+              <button type="button" onclick="pindahHalaman('darurat')" class="hidden sm:flex border border-white/30 text-white hover:bg-white/10 font-semibold min-h-[44px] px-4 rounded-xl text-sm transition items-center gap-2 cursor-pointer"><i class="ph ph-phone-call text-base"></i> Kontak Darurat</button>
             </div>
           </div>
         </div>
       </div>
 <!-- GRID MENU ALA APLIKASI -->
-<div class="xl:hidden bg-white rounded-3xl border border-slate-200 p-4 shadow-sm">
+<div class="panel-layanan xl:hidden bg-white rounded-3xl border border-slate-200 px-3 py-5 shadow-sm">
   <div id="grid-menu-app" class="grid grid-cols-4 gap-y-4 gap-x-2"></div>
 </div>
       <!-- INFO HARI INI -->
@@ -253,19 +309,19 @@
           </div>
           <span class="text-[11px] text-slate-400 font-medium">Karawang &bull; WIB</span>
         </div>
-        <div id="info-ronda-banner" class="hidden rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-4 sm:p-5 space-y-3">
+        <div id="info-ronda-banner" class="hidden rounded-2xl bg-emerald-800 p-4 sm:p-5 space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
-              <div class="w-9 h-9 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl"><i class="ph ph-moon-stars"></i></div>
+              <div class="w-9 h-9 rounded-xl bg-white/10 text-white flex items-center justify-center text-xl shrink-0"><i class="ph ph-moon-stars"></i></div>
               <div>
-                <h3 class="text-sm sm:text-base font-extrabold text-slate-900">Ronda Malam Minggu</h3>
-                <p id="beranda-ronda-tgl" class="text-[11px] text-slate-500"></p>
+                <h3 class="judul-klasik text-lg text-white leading-snug">Ronda Malam Minggu</h3>
+                <p id="beranda-ronda-tgl" class="text-[11px] text-emerald-100"></p>
               </div>
             </div>
-            <span id="beranda-ronda-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-amber-600 text-white whitespace-nowrap"></span>
+            <span id="beranda-ronda-badge" class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-slate-50 text-emerald-900 whitespace-nowrap"></span>
           </div>
           <div id="beranda-ronda-isi" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-          <button type="button" onclick="pindahHalaman('ronda')" class="text-xs font-bold text-amber-700 hover:underline cursor-pointer">Lihat semua jadwal ronda &rarr;</button>
+          <button type="button" onclick="pindahHalaman('ronda')" class="text-sm font-bold text-white underline underline-offset-4 decoration-white/40 cursor-pointer py-1">Lihat semua jadwal ronda &rarr;</button>
         </div>
         <div id="blok-cuaca" class="grid lg:grid-cols-2 gap-4">
           <div id="info-cuaca" class="rounded-2xl bg-sky-50 border border-sky-100 p-4 text-xs text-slate-500">Memuat cuaca...</div>
@@ -738,69 +794,52 @@
     </section>
 
     <!-- 8. SARAN & PENGADUAN WARGA -->
-    <section id="page-aspirasi" class="page-content hidden pt-2">
-      <div class="max-w-4xl mx-auto space-y-6">
-        <div class="text-center space-y-1 mb-4">
-          <span class="text-emerald-700 text-xs font-bold uppercase tracking-widest">Ruang Partisipasi Warga</span>
-          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900">Saran, Masukan & Pengaduan Warga</h2>
-          <p class="text-slate-500 text-xs sm:text-sm">Pantau status laporan dan diskusikan langsung bersama pengurus.</p>
-        </div>
-
-        <div class="bg-white p-5 sm:p-8 rounded-3xl border border-slate-200 shadow-sm">
-          <h3 class="text-base font-bold text-slate-900 mb-3 flex items-center gap-2">
-            <i class="ph ph-pencil-simple-line text-emerald-700"></i> Buat Laporan / Saran Baru
-          </h3>
-          <form onsubmit="kirimAspirasi(event)" class="space-y-4">
-            <div class="grid sm:grid-cols-2 gap-3 sm:gap-4">
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Nama Pelapor / Warga RT</label>
-                <input type="text" id="asp-nama" placeholder="Contoh: Bpk. Fulan / Warga RT 02" required class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:outline-emerald-600">
-              </div>
-              <div>
-                <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Tujuan Aspirasi / Laporan</label>
-                <select id="asp-tujuan" class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:outline-emerald-600 font-medium">
-                  <option value="RW 05">Pengurus RW 05</option>
-                  <option value="RT 001">Pengurus RT 001</option>
-                  <option value="RT 002">Pengurus RT 002</option>
-                  <option value="RT 003">Pengurus RT 003</option>
-                  <option value="Bina Taruna">Pemuda Bina Taruna</option>
-                </select>
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Pesan / Rincian Pengaduan</label>
-              <textarea id="asp-pesan" rows="3" placeholder="Tuliskan saran atau kendala fasilitas secara jelas..." required class="w-full text-xs sm:text-sm bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:outline-emerald-600"></textarea>
-            </div>
-
-            <div>
-              <label class="block text-xs font-bold uppercase text-slate-700 mb-1">Foto Bukti / Kondisi (Opsional):</label>
-              <input type="file" id="asp-foto" accept="image/*" onchange="previewFotoAspirasi(event)" class="w-full text-xs text-slate-600 file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-emerald-700 file:text-white bg-slate-50 border border-slate-300 rounded-xl p-1.5 cursor-pointer">
-              <div id="box-preview-asp" class="hidden mt-2 relative w-36 h-28 rounded-xl overflow-hidden border border-slate-300 shadow-sm">
-                <img id="img-preview-asp" src="" alt="Pratinjau Foto" class="w-full h-full object-cover">
-              </div>
-            </div>
-
-            <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs sm:text-sm transition flex items-center gap-2 cursor-pointer">
-              <i class="ph ph-paper-plane-tilt"></i> Kirim Laporan / Aspirasi
-            </button>
-          </form>
-
-          <!-- Tautan WA setelah kirim -->
-          <div id="box-wa-aduan" class="hidden mt-4 p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <p class="text-xs text-emerald-900 font-medium">Laporan Anda sudah tersimpan. Mau langsung kabari pengurus lewat WhatsApp agar cepat ditanggapi?</p>
-            <a id="link-wa-aduan" href="#" target="_blank" rel="noopener noreferrer" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs flex items-center justify-center gap-1.5 cursor-pointer">
-              <i class="ph ph-whatsapp-logo text-sm"></i><span>Kabari via WhatsApp</span>
-            </a>
+    <section id="page-aspirasi" class="page-content hidden">
+      <div class="obrolan">
+        <div class="obrolan-kepala">
+          <span class="obrolan-logo"><i class="ph ph-chats-circle"></i></span>
+          <div class="min-w-0">
+            <h2 class="text-base sm:text-lg leading-tight text-slate-900">Obrolan Warga RW 05</h2>
+            <p class="text-xs text-slate-500">Saran, keluhan, atau sekadar menyapa. Semua warga bisa membaca.</p>
           </div>
         </div>
 
-        <div class="space-y-4">
-          <h4 class="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
-            <i class="ph ph-chats-circle text-emerald-700"></i> Diskusi & Status Pengaduan Warga
-          </h4>
-          <div id="container-aspirasi" class="space-y-4"></div>
-        </div>
+        <div id="container-aspirasi" class="obrolan-isi" role="log" aria-label="Pesan obrolan warga"></div>
+
+        <form onsubmit="kirimAspirasi(event)" class="obrolan-ketik">
+          <div id="box-wa-aduan" class="hidden obrolan-pita">
+            <span class="flex-1">Terkirim. Mendesak?</span>
+            <a id="link-wa-aduan" href="#" target="_blank" rel="noopener noreferrer" class="font-bold underline underline-offset-2">Kabari lewat WhatsApp</a>
+            <button type="button" onclick="document.getElementById('box-wa-aduan').classList.add('hidden')" aria-label="Tutup" class="obrolan-silang"><i class="ph ph-x"></i></button>
+          </div>
+          <div id="obrolan-balas" class="hidden obrolan-pita">
+            <span id="obrolan-balas-teks" class="flex-1 min-w-0 truncate"></span>
+            <button type="button" onclick="batalBalas()" aria-label="Batal membalas" class="obrolan-silang"><i class="ph ph-x"></i></button>
+          </div>
+          <div id="box-preview-asp" class="hidden obrolan-pita">
+            <img id="img-preview-asp" src="" alt="Foto yang akan dikirim" class="w-12 h-12 object-cover rounded-lg">
+            <span class="flex-1">Foto siap dikirim</span>
+            <button type="button" onclick="buangFotoAspirasi()" aria-label="Buang foto" class="obrolan-silang"><i class="ph ph-x"></i></button>
+          </div>
+          <div id="obrolan-siapa" class="obrolan-siapa">
+            <label class="flex-1 min-w-0"><span class="sr-only">Nama Anda</span>
+              <input type="text" id="asp-nama" maxlength="80" autocomplete="name" placeholder="Nama Anda" required></label>
+            <label class="flex items-center gap-1.5 shrink-0"><span class="text-xs text-slate-500">ke</span>
+              <select id="asp-tujuan" onchange="simpanSiapa()">
+                <option value="RW 05">RW 05</option>
+                <option value="RT 001">RT 001</option>
+                <option value="RT 002">RT 002</option>
+                <option value="RT 003">RT 003</option>
+                <option value="Bina Taruna">Bina Taruna</option>
+              </select></label>
+          </div>
+          <div class="obrolan-baris">
+            <label id="obrolan-kamera" class="obrolan-ikon" title="Lampirkan foto"><i class="ph ph-camera"></i><span class="sr-only">Lampirkan foto</span>
+              <input type="file" id="asp-foto" accept="image/*" onchange="previewFotoAspirasi(event)" class="sr-only"></label>
+            <textarea id="asp-pesan" rows="1" maxlength="1000" placeholder="Tulis pesan" aria-label="Tulis pesan" required oninput="tinggiPesan()"></textarea>
+            <button type="submit" class="obrolan-kirim" aria-label="Kirim"><i class="ph ph-paper-plane-right"></i></button>
+          </div>
+        </form>
       </div>
     </section>
 
@@ -1557,12 +1596,13 @@
   </aside>
 
   <!-- Footer -->
-  <footer class="mt-12 py-6 border-t border-slate-200 text-center text-xs text-slate-500 bg-white">
-    <p class="font-bold text-slate-700">© 2026 Portal Rukun Warga 05 Babakan Tengah.</p>
-    <p class="text-[11px] text-slate-500 mt-1">Sinergi RT 001, RT 002, RT 003, dan Pemuda Bina Taruna • Kelurahan Adiarsa Timur</p>
+  <footer class="mt-12 pt-10 pb-28 xl:pb-24 px-5 text-center text-xs text-emerald-100 bg-emerald-900">
+    <p class="judul-klasik text-lg text-white mb-2">Babakan Tengah</p>
+    <p class="font-semibold">© 2026 Portal Rukun Warga 05 Babakan Tengah.</p>
+    <p class="text-emerald-200 mt-1 leading-relaxed">Sinergi RT 001, RT 002, RT 003, dan Pemuda Bina Taruna • Kelurahan Adiarsa Timur</p>
   </footer>
 <!-- BOTTOM NAV -->
-<nav id="bottom-nav" class="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-300 shadow-[0_-4px_14px_rgba(0,0,0,.10)]" style="padding-bottom:env(safe-area-inset-bottom)">
+<nav id="bottom-nav" class="xl:hidden fixed bottom-0 inset-x-0 z-40 bg-white border-t border-slate-200 shadow-[0_-4px_14px_rgba(14,48,34,.08)]" style="padding-bottom:env(safe-area-inset-bottom)">
   <div class="grid grid-cols-5 h-16">
     <button type="button" data-page="beranda" onclick="pindahHalaman('beranda')" class="bn-btn tap flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="bn-ikon"><i class="ph ph-house text-2xl"></i></span><span class="bn-teks text-[11px] font-bold">Beranda</span></button>
     <button type="button" data-page="keuangan" onclick="pindahHalaman('keuangan')" class="bn-btn tap flex flex-col items-center justify-center gap-0.5 cursor-pointer"><span class="bn-ikon"><i class="ph ph-wallet text-2xl"></i></span><span class="bn-teks text-[11px] font-bold">Kas</span></button>
@@ -2011,7 +2051,7 @@
       }, 150);
 
       indEl.innerHTML = slides.map(function(_, i) {
-        var activeClass = (i === currentSlideIndex) ? 'bg-emerald-400 w-5' : 'bg-white/60 hover:bg-white';
+        var activeClass = (i === currentSlideIndex) ? 'bg-slate-50 w-6' : 'bg-white/40 hover:bg-white';
         return '<button type="button" onclick="pilihSlide(' + i + ')" class="w-2 h-2 rounded-full transition-all cursor-pointer ' + activeClass + '"></button>';
       }).join('');
 
@@ -2079,6 +2119,8 @@
         }
       }
 
+      document.body.classList.toggle('di-obrolan', id === 'aspirasi');
+      if (id === 'aspirasi') { renderAspirasi(); keBawahObrolan(); }
       if (id === 'kabar' && typeof renderKabar === 'function') renderKabar();
       if (id === 'beranda' && typeof renderBerandaTeaser === 'function') renderBerandaTeaser();
       if (id === 'bayar' && typeof renderBayar === 'function') renderBayar();
@@ -2672,67 +2714,160 @@ if (elHp) elHp.textContent = portalData.marquee;
       }
     }
 
+    // ===== OBROLAN WARGA =====
+    var balasUntuk = null;
+    var htmlObrolan = '';
+    var WARNA_NAMA = ['#7A4A22', '#2F5453', '#6B3F69', '#8A3B3B', '#3E5B2A', '#40507F'];
+
+    function bacaLokal(k, bawaan) {
+      try { return JSON.parse(localStorage.getItem(k)) || bawaan; } catch (e) { return bawaan; }
+    }
+    function simpanLokal(k, v) {
+      try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {}
+    }
+    function simpanSiapa() {
+      simpanLokal('OBROLAN_SIAPA', { n: document.getElementById('asp-nama').value.trim(), t: document.getElementById('asp-tujuan').value });
+    }
+    function isiSiapa() {
+      var s = bacaLokal('OBROLAN_SIAPA', null);
+      var n = document.getElementById('asp-nama');
+      if (!s || !n || n.value) return;
+      n.value = s.n || '';
+      if (s.t) document.getElementById('asp-tujuan').value = s.t;
+    }
+    function tinggiPesan() {
+      var t = document.getElementById('asp-pesan');
+      t.style.height = 'auto';
+      t.style.height = Math.min(t.scrollHeight + 2, 130) + 'px';
+    }
+    function buangFotoAspirasi() {
+      tempFotoAspirasi = '';
+      document.getElementById('asp-foto').value = '';
+      document.getElementById('box-preview-asp').classList.add('hidden');
+    }
+    function keBawahObrolan() {
+      var c = document.getElementById('container-aspirasi');
+      if (c) c.scrollTop = c.scrollHeight;
+    }
+    function bukaFotoObrolan(el) {
+      document.getElementById('modal-foto-img').src = el.querySelector('img').src;
+      document.getElementById('modal-foto-cap').textContent = '';
+      var m = document.getElementById('modal-foto');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    // Waktu balasan lama tersimpan sebagai teks "21 Okt, 22:36 WIB" tanpa tahun
+    function waktuBalasan(b, induk) {
+      var m = /^(\d{1,2})\s+([A-Za-z]{3})[a-z]*,?\s+(\d{1,2})[:.](\d{2})/.exec(String(b.waktu || ''));
+      var bln = m ? ['jan','feb','mar','apr','mei','jun','jul','agu','sep','okt','nov','des'].indexOf(m[2].toLowerCase()) : -1;
+      if (bln < 0) return induk + 1000;
+      var th = new Date(induk + 7 * 3600000).getUTCFullYear();
+      var t = Date.UTC(th, bln, Number(m[1]), Number(m[3]) - 7, Number(m[4]), 59);
+      if (t < induk - 60000) t = Date.UTC(th + 1, bln, Number(m[1]), Number(m[3]) - 7, Number(m[4]), 59);
+      return t;
+    }
+    function jamWIB(t) { return new Date(t + 7 * 3600000).toISOString().slice(11, 16); }
+    function labelHariObrolan(iso) {
+      var kini = tanggalWIB();
+      if (iso === kini) return 'Hari ini';
+      if (iso === new Date(Date.parse(kini + 'T00:00:00Z') - 86400000).toISOString().slice(0, 10)) return 'Kemarin';
+      return new Date(iso + 'T00:00:00').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
     function renderAspirasi() {
       var con = document.getElementById('container-aspirasi');
       if (!con) return;
-      con.innerHTML = '';
-
-      if (!portalData.aspirasi || !portalData.aspirasi.length) {
-        con.innerHTML = '<div class="py-8 text-center text-slate-400 text-xs bg-white rounded-2xl border border-slate-200">Belum ada saran atau pengaduan warga.</div>';
-        updateBadgeSaran();
-        return;
-      }
-
-      portalData.aspirasi.forEach(function(a) {
-        var badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800">Menunggu</span>';
-        if (a.status === 'Diproses') {
-          badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-800">Sedang Diproses</span>';
-        } else if (a.status === 'Selesai') {
-          badge = '<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Selesai</span>';
-        }
-
-        var fotoBukti = a.foto 
-          ? '<div class="mt-2 rounded-xl overflow-hidden border border-slate-200 max-w-xs max-h-48"><img src="' + esc(safeUrl(a.foto)) + '" class="w-full h-full object-cover"></div>' 
-          : '';
-
-        var chatBalasan = '';
-        if (a.balasan && a.balasan.length) {
-          chatBalasan = a.balasan.map(function(b) {
-            return '<div class="bg-emerald-50/70 border-l-4 border-emerald-600 rounded-r-xl p-2.5 text-xs space-y-1">' +
-              '<div class="flex items-center justify-between">' +
-                '<span class="font-extrabold text-emerald-900">' + esc(b.penjawab) + '</span>' +
-                '<span class="text-[10px] text-slate-400">' + esc(b.waktu) + '</span>' +
-              '</div>' +
-              '<p class="text-slate-700 leading-relaxed">' + esc(b.pesan) + '</p>' +
-            '</div>';
-          }).join('');
-        } else {
-          chatBalasan = '<div class="text-[11px] text-slate-400 italic">Belum ada tanggapan pengurus.</div>';
-        }
-
-        con.innerHTML += 
-          '<div class="bg-white rounded-3xl border border-slate-200 shadow-sm p-5 space-y-3">' +
-            '<div class="flex items-start justify-between">' +
-              '<div>' +
-                '<div class="flex items-center gap-2">' +
-                  '<span class="font-bold text-sm text-slate-900">' + esc(a.nama) + '</span>' +
-                  '<span class="text-xs text-slate-400">&rarr;</span>' +
-                  '<span class="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">' + esc(a.tujuan) + '</span>' +
-                '</div>' +
-                '<span class="text-[10px] text-slate-400">' + esc(a.tanggal) + '</span>' +
-              '</div>' +
-              '<div>' + badge + '</div>' +
-            '</div>' +
-            '<p class="text-slate-700 text-xs sm:text-sm leading-relaxed">' + esc(a.pesan) + '</p>' +
-            fotoBukti +
-            '<div class="pt-3 border-t border-slate-100 space-y-2">' +
-              '<span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 block">Tanggapan Pengurus:</span>' +
-              chatBalasan +
-            '</div>' +
-          '</div>';
+      isiSiapa();
+      aturModePengurus();
+      var punyaSaya = bacaLokal('OBROLAN_SAYA', []);
+      var pesan = [];
+      (portalData.aspirasi || []).forEach(function(a) {
+        var t = Number(a.id) > 1e12 ? Number(a.id) : (Date.parse(a.tanggal) || 0);
+        pesan.push({ t: t, a: a });
+        (a.balasan || []).forEach(function(b) { pesan.push({ t: waktuBalasan(b, t), a: a, b: b }); });
       });
+      pesan.sort(function(x, y) { return x.t - y.t; });
 
+      var hari = '';
+      var html = pesan.map(function(p) {
+        var a = p.a, b = p.b, h = '';
+        var iso = new Date(p.t + 7 * 3600000).toISOString().slice(0, 10);
+        if (iso !== hari) { hari = iso; h = '<div class="ob-tgl">' + esc(labelHariObrolan(iso)) + '</div>'; }
+        if (b) {
+          return h + '<div class="ob' + (tokenAdmin ? ' saya' : '') + '">' +
+            '<div class="ob-nama" style="color:rgb(var(--em-700))">' + esc(b.penjawab) + ' <i class="ph ph-seal-check"></i></div>' +
+            '<div class="ob-kutip"><b>' + esc(a.nama) + '</b><span>' + esc(a.pesan) + '</span></div>' +
+            '<div class="ob-pesan">' + esc(b.pesan) + '</div>' +
+            '<div class="ob-kaki"><span>' + jamWIB(p.t) + '</span></div></div>';
+        }
+        var saya = !tokenAdmin && punyaSaya.indexOf(Number(a.id)) >= 0;
+        var nama = String(a.nama || 'Warga');
+        var k = 0;
+        for (var i = 0; i < nama.length; i++) k = (k * 31 + nama.charCodeAt(i)) % 997;
+        var ada = a.balasan && a.balasan.length;
+        var st = a.status === 'Diproses' ? 'Sedang diurus' : (a.status === 'Selesai' ? 'Sudah beres' : (ada ? '' : 'Menunggu dibalas'));
+        return h + '<div class="ob' + (saya ? ' saya' : '') + '">' +
+          '<div class="ob-nama" style="color:' + WARNA_NAMA[k % WARNA_NAMA.length] + '">' + (saya ? 'Anda' : esc(nama)) + ' <small>ke ' + esc(a.tujuan) + '</small></div>' +
+          (a.foto ? '<button type="button" onclick="bukaFotoObrolan(this)" class="ob-foto cursor-pointer"><img src="' + esc(safeUrl(a.foto)) + '" alt="Foto dari ' + esc(nama) + '" loading="lazy"></button>' : '') +
+          '<div class="ob-pesan">' + esc(a.pesan) + '</div>' +
+          '<div class="ob-kaki">' + (tokenAdmin ? '<button type="button" class="ob-balas" onclick="mulaiBalas(' + Number(a.id) + ')">Balas</button>' : '') +
+          (st ? '<span>' + st + '</span>' : '') + '<span>' + jamWIB(p.t) + '</span></div></div>';
+      }).join('') || '<div class="m-auto text-center text-sm text-slate-500 px-6">Belum ada obrolan. Silakan mulai menyapa.</div>';
+
+      if (html !== htmlObrolan) {
+        var diBawah = con.scrollHeight - con.scrollTop - con.clientHeight < 90;
+        htmlObrolan = html;
+        con.innerHTML = html;
+        if (diBawah) keBawahObrolan();
+      }
       updateBadgeSaran();
+    }
+
+    // Setelah login admin, kotak ketik dipakai untuk membalas warga
+    function aturModePengurus() {
+      var admin = !!tokenAdmin;
+      document.getElementById('obrolan-siapa').classList.toggle('hidden', admin);
+      document.getElementById('obrolan-kamera').classList.toggle('hidden', admin);
+      document.getElementById('asp-nama').required = !admin;
+      document.getElementById('asp-pesan').placeholder = admin ? (balasUntuk ? 'Tulis balasan' : 'Tekan Balas di pesan warga') : 'Tulis pesan';
+      if (admin) document.getElementById('box-wa-aduan').classList.add('hidden');
+      if (!admin && balasUntuk) batalBalas();
+    }
+    function mulaiBalas(id) {
+      var a = (portalData.aspirasi || []).find(function(x) { return Number(x.id) === id; });
+      if (!a) return;
+      balasUntuk = id;
+      document.getElementById('obrolan-balas-teks').textContent = 'Membalas ' + a.nama + ': ' + a.pesan;
+      document.getElementById('obrolan-balas').classList.remove('hidden');
+      aturModePengurus();
+      document.getElementById('asp-pesan').focus();
+    }
+    function batalBalas() {
+      balasUntuk = null;
+      document.getElementById('obrolan-balas').classList.add('hidden');
+      aturModePengurus();
+    }
+    function kirimBalasanObrolan() {
+      var ta = document.getElementById('asp-pesan');
+      var a = (portalData.aspirasi || []).find(function(x) { return Number(x.id) === balasUntuk; });
+      if (!a) { bukaTombol(); alert('Tekan tombol Balas di pesan warga yang mau dijawab.'); return; }
+      if (!a.balasan) a.balasan = [];
+      a.balasan.push(buatBalasan(a, ta.value.trim()));
+      if (a.status === 'Menunggu') a.status = 'Diproses';
+      simpanKeSheets(function() {
+        bukaTombol();
+        ta.value = '';
+        tinggiPesan();
+        batalBalas();
+        renderAspirasi();
+        keBawahObrolan();
+      });
+    }
+    function buatBalasan(it, isi) {
+      var w = new Date(Date.now() + 7 * 3600000);
+      var bln = ['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'][w.getUTCMonth()];
+      return { penjawab: 'Pengurus ' + it.tujuan, pesan: isi, waktu: w.getUTCDate() + ' ' + bln + ', ' + w.toISOString().slice(11, 16) + ' WIB' };
     }
 
     function previewFotoAspirasi(e) {
@@ -2758,7 +2893,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       var kontak = nomorWa(p.kontak);
       var pesan = String(a.pesan || '');
       if (pesan.length > 300) pesan = pesan.substring(0, 300) + '...';
-      var teks = 'Assalamualaikum, saya ' + a.nama + '. Saya baru mengirim saran/aduan ke Pengurus ' + a.tujuan +
+      var teks = 'Assalamualaikum, saya ' + a.nama + '. Saya baru menulis pesan ke Pengurus ' + a.tujuan +
         ' lewat Portal Warga RW 05:\n\n"' + pesan + '"\n\nMohon ditanggapi. Terima kasih.';
 
       link.href = 'https://wa.me/' + kontak + '?text=' + encodeURIComponent(teks);
@@ -2768,12 +2903,14 @@ if (elHp) elHp.textContent = portalData.marquee;
     function kirimAspirasi(e) {
       e.preventDefault();
       kunciTombol(e);
+      if (tokenAdmin) { kirimBalasanObrolan(); return; }
+      simpanSiapa();
       if (!portalData.aspirasi) portalData.aspirasi = [];
 
       function kirimAspirasiFinal(urlFoto) {
         if (typeof google === 'undefined' || !google.script || !google.script.run) {
           bukaTombol();
-          alert('Aduan hanya bisa dikirim lewat portal resmi.');
+          alert('Pesan hanya bisa dikirim lewat portal resmi.');
           return;
         }
         google.script.run.withSuccessHandler(function(aduanBaru) {
@@ -2782,17 +2919,16 @@ if (elHp) elHp.textContent = portalData.marquee;
           if (dataDasar) dataDasar.aspirasi = [salin(aduanBaru)].concat(dataDasar.aspirasi || []);
           simpanCache();
           bukaTombol();
-          renderAspirasi();
-          document.getElementById('asp-nama').value = '';
+          simpanLokal('OBROLAN_SAYA', bacaLokal('OBROLAN_SAYA', []).concat(Number(aduanBaru.id)).slice(-200));
           document.getElementById('asp-pesan').value = '';
-          document.getElementById('asp-foto').value = '';
-          document.getElementById('box-preview-asp').classList.add('hidden');
-          tempFotoAspirasi = '';
+          tinggiPesan();
+          buangFotoAspirasi();
+          renderAspirasi();
           tampilkanLinkWaAduan(aduanBaru);
-          alert('Terima kasih! Aspirasi Anda langsung tersimpan & tampil di sistem.');
+          keBawahObrolan();
         }).withFailureHandler(function(err) {
           bukaTombol();
-          alert('Aduan BELUM terkirim: ' + err.message);
+          alert('Pesan BELUM terkirim: ' + err.message);
         }).kirimAduanWarga({
           nama: document.getElementById('asp-nama').value,
           tujuan: document.getElementById('asp-tujuan').value,
@@ -2860,12 +2996,8 @@ if (elHp) elHp.textContent = portalData.marquee;
       var it = (portalData.aspirasi || []).find(function(x) { return x.id === id; });
       if (it) {
         if (!it.balasan) it.balasan = [];
-        var now = new Date();
-        it.balasan.push({
-          penjawab: "Pengurus " + it.tujuan,
-          pesan: val,
-          waktu: now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ', ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0') + ' WIB'
-        });
+        it.balasan.push(buatBalasan(it, val));
+        if (it.status === 'Menunggu') it.status = 'Diproses';
         simpanKeSheets(function() {
           inp.value = '';
           renderAspirasi();
@@ -5529,13 +5661,13 @@ if (elHp) elHp.textContent = portalData.marquee;
           var no = m ? m[1] : String(urut);
           var nama = m ? m[2] : n;
           return '<div class="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-lg px-2 py-1.5 min-w-0">' +
-            '<span class="w-5 h-5 shrink-0 rounded-full bg-amber-100 text-amber-700 text-[10px] font-extrabold flex items-center justify-center">' + esc(no) + '</span>' +
-            '<span class="text-[11px] font-semibold text-slate-700 truncate">' + esc(nama) + '</span>' +
+            '<span class="w-5 h-5 shrink-0 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold flex items-center justify-center">' + esc(no) + '</span>' +
+            '<span class="text-[11px] font-semibold text-slate-700 leading-tight min-w-0 break-words">' + esc(nama) + '</span>' +
           '</div>';
         }).join('');
-        return '<div class="bg-white rounded-xl border border-amber-100 p-3 space-y-2">' +
+        return '<div class="bg-white rounded-xl p-3 space-y-2">' +
           '<div class="flex items-center justify-between gap-2">' +
-            '<span class="text-[10px] font-extrabold text-amber-700 uppercase">Pos ' + esc(String(r.pos || '').replace(/^RT\s*/, 'RT ')) + '</span>' +
+            '<span class="text-[10px] font-extrabold text-emerald-700 uppercase">Pos ' + esc(String(r.pos || '').replace(/^RT\s*/, 'RT ')) + '</span>' +
             '<span class="text-[11px] font-bold text-slate-800 truncate">' + esc(r.regu || '') + '</span>' +
           '</div>' +
           '<div class="text-[11px] font-semibold text-slate-500">' + t.tgl.toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) + '</div>' +
@@ -5579,7 +5711,7 @@ if (elHp) elHp.textContent = portalData.marquee;
     if (k.next) {
       var s = k.next.sisa;
       var txt = s === 0 ? 'Malam ini' : (s === 1 ? 'Besok malam' : 'H-' + s);
-      var cls = s <= 1 ? 'bg-amber-400 text-amber-950' : 'bg-white/20 text-white';
+      var cls = s <= 1 ? 'bg-slate-50 text-emerald-900' : 'bg-white/20 text-white';
       badge = '<span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-extrabold whitespace-nowrap ' + cls + '">' + txt + '</span>';
     } else if (k.tanggal.length) {
       badge = '<span class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-bold bg-white/10 text-emerald-100">Selesai</span>';
@@ -5609,7 +5741,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       var nama = m ? m[2] : n;
       return '<div class="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-xl px-2.5 py-2 min-w-0">' +
         '<span class="w-6 h-6 shrink-0 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-extrabold flex items-center justify-center">' + esc(no) + '</span>' +
-        '<span class="text-xs font-semibold text-slate-700 truncate">' + esc(nama) + '</span>' +
+        '<span class="text-xs font-semibold text-slate-700 leading-tight min-w-0 break-words">' + esc(nama) + '</span>' +
       '</div>';
     }).join('');
 
@@ -5832,21 +5964,21 @@ if (elHp) elHp.textContent = portalData.marquee;
     });
     // ===== TAMPILAN ALA APLIKASI (Shopee-style) =====
 var MENU_APP = [
-  ['pengurus',   'Pengurus',   'ph-users',              'bg-sky-100 text-sky-600'],
-  ['keuangan',   'Kas',        'ph-wallet',             'bg-emerald-100 text-emerald-600'],
-  ['iuran',      'Iuran',      'ph-receipt',            'bg-amber-100 text-amber-600'],
-  ['bayar',      'Bayar Iuran','ph-qr-code',            'bg-emerald-100 text-emerald-700'],
-  ['ppob',       'Pulsa & PPOB','ph-lightning',         'bg-sky-100 text-sky-600'],
-  ['laporan',    'Kegiatan',   'ph-file-text',          'bg-violet-100 text-violet-600'],
-  ['pengumuman', 'Pengumuman', 'ph-megaphone',          'bg-orange-100 text-orange-600'],
-  ['ronda',      'Ronda',      'ph-moon-stars',         'bg-indigo-100 text-indigo-600'],
-  ['galeri',     'Galeri',     'ph-images',             'bg-pink-100 text-pink-600'],
-  ['kabar',      'Kabar',      'ph-confetti',           'bg-teal-100 text-teal-600'],
-  ['lapak',      'Lapak',      'ph-storefront',         'bg-lime-100 text-lime-700'],
-  ['surat',      'Surat',      'ph-envelope-open',      'bg-cyan-100 text-cyan-600'],
-  ['aspirasi',   'Aduan',      'ph-chat-teardrop-dots', 'bg-yellow-100 text-yellow-700'],
-  ['cuaca',      'Cuaca',      'ph-cloud-sun',          'bg-sky-100 text-sky-600'],
-  ['statistik',  'Statistik',  'ph-chart-bar',          'bg-fuchsia-100 text-fuchsia-600'],
+  ['pengurus',   'Pengurus',   'ph-users',              'bg-emerald-50 text-emerald-700'],
+  ['keuangan',   'Kas',        'ph-wallet',             'bg-emerald-50 text-emerald-700'],
+  ['iuran',      'Iuran',      'ph-receipt',            'bg-emerald-50 text-emerald-700'],
+  ['bayar',      'Bayar Iuran','ph-qr-code',            'bg-emerald-50 text-emerald-700'],
+  ['ppob',       'Pulsa & PPOB','ph-lightning',         'bg-emerald-50 text-emerald-700'],
+  ['laporan',    'Kegiatan',   'ph-file-text',          'bg-emerald-50 text-emerald-700'],
+  ['pengumuman', 'Pengumuman', 'ph-megaphone',          'bg-emerald-50 text-emerald-700'],
+  ['ronda',      'Ronda',      'ph-moon-stars',         'bg-emerald-50 text-emerald-700'],
+  ['galeri',     'Galeri',     'ph-images',             'bg-emerald-50 text-emerald-700'],
+  ['kabar',      'Kabar',      'ph-confetti',           'bg-emerald-50 text-emerald-700'],
+  ['lapak',      'Lapak',      'ph-storefront',         'bg-emerald-50 text-emerald-700'],
+  ['surat',      'Surat',      'ph-envelope-open',      'bg-emerald-50 text-emerald-700'],
+  ['aspirasi',   'Obrolan',    'ph-chats-circle', 'bg-emerald-50 text-emerald-700'],
+  ['cuaca',      'Cuaca',      'ph-cloud-sun',          'bg-emerald-50 text-emerald-700'],
+  ['statistik',  'Statistik',  'ph-chart-bar',          'bg-emerald-50 text-emerald-700'],
   ['darurat',    'Darurat',    'ph-phone-call',         'bg-rose-100 text-rose-600']
 ];
 var UTAMA_NAV = ['beranda', 'keuangan', 'kabar', 'lapak'];

@@ -36,7 +36,7 @@
       var ALAMAT_API = 'https://script.google.com/macros/s/AKfycbyfieAaZ3YiNBrJrvudLpr0lBSXKGgfW3DK1tTj52YFa1aKDFXFyCJW-uE0F6Y0nR6xUw/exec';
       var FUNGSI = ['loginAdmin', 'ambilDataAdmin', 'simpanDataPortal', 'ambilDataPortal', 'cekVersiData',
         'kirimAduanWarga', 'kirimBuktiWarga', 'kirimPesananWarga', 'cekPesananWarga', 'bayarTagihanWarga',
-        'cekSuratWarga', 'uploadGambarKeDrive', 'ambilRekapPenduduk'];
+        'cekSuratWarga', 'uploadGambarKeDrive', 'ambilRekapPenduduk', 'penduduk'];
 
       function buatPemanggil() {
         var ok = null, gagal = null;
@@ -229,6 +229,7 @@ body.di-obrolan main{padding-bottom:0;}
         <button type="button" onclick="pindahHalaman('galeri')" id="btn-galeri" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Galeri & Dokumen</button>
         <button type="button" onclick="pindahHalaman('kabar')" id="btn-kabar" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Kabar Warga</button>
         <button type="button" onclick="pindahHalaman('lapak')" id="btn-lapak" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Lapak Warga</button>
+        <button type="button" onclick="pindahHalaman('warga')" id="btn-warga" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Data Warga</button>
         <button type="button" onclick="pindahHalaman('surat')" id="btn-surat" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Layanan Surat</button>
         <button type="button" onclick="pindahHalaman('aspirasi')" id="btn-aspirasi" class="tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:text-emerald-700 hover:bg-slate-100 transition whitespace-nowrap cursor-pointer">Obrolan Warga</button>
       </nav>
@@ -265,6 +266,7 @@ body.di-obrolan main{padding-bottom:0;}
       <button type="button" onclick="pindahHalamanMobile('galeri')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-images"></i> Galeri & Dokumen</button>
       <button type="button" onclick="pindahHalamanMobile('kabar')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-confetti"></i> Kabar Warga</button>
       <button type="button" onclick="pindahHalamanMobile('lapak')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-storefront"></i> Lapak Warga</button>
+      <button type="button" onclick="pindahHalamanMobile('warga')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-house-line"></i> Data Warga</button>
       <button type="button" onclick="pindahHalamanMobile('surat')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-envelope-open"></i> Layanan Surat</button>
       <button type="button" onclick="pindahHalamanMobile('aspirasi')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-medium text-slate-700 hover:bg-slate-50 flex items-center gap-2 cursor-pointer"><i class="ph ph-chat-teardrop-dots"></i> Obrolan Warga</button>
       <button type="button" onclick="pindahHalamanMobile('darurat')" class="w-full text-left px-3 py-2 rounded-xl text-xs font-bold text-rose-700 bg-rose-50 border border-rose-200 flex items-center gap-2 cursor-pointer"><i class="ph ph-phone-call"></i> Kontak Darurat</button>
@@ -401,7 +403,7 @@ body.di-obrolan main{padding-bottom:0;}
             <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-1">Data Penduduk RW 05</h2>
             <p class="text-xs text-slate-500 mt-0.5">Jumlah KK, warga laki-laki, dan perempuan per RT beserta total RW, diperbarui tiap bulan.</p>
           </div>
-          <select id="filter-penduduk-bulan" onchange="renderPenduduk()" class="bg-white text-slate-700 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none"></select>
+          <select id="filter-penduduk-bulan" onchange="this.dataset.pilih=this.value;renderPenduduk()" class="bg-white text-slate-700 border border-slate-300 rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold shadow-sm focus:outline-none"></select>
         </div>
         <div id="container-penduduk"></div>
         <div id="container-penduduk-riwayat"></div>
@@ -760,6 +762,23 @@ body.di-obrolan main{padding-bottom:0;}
       </div>
     </section>
 
+    <!-- DATA WARGA -->
+    <section id="page-warga" class="page-content hidden pt-2">
+      <div class="max-w-4xl mx-auto space-y-4">
+        <div class="text-center space-y-1">
+          <h2 class="text-xl sm:text-3xl font-extrabold text-slate-900">Data Warga</h2>
+          <p class="text-slate-500 text-xs sm:text-sm">Cari nama kepala keluarga Anda. Kalau belum ada, isi datanya di sini.</p>
+        </div>
+        <div id="warga-daftar" class="bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
+          <input type="search" id="warga-cari" oninput="renderDaftarWarga()" autocomplete="off" placeholder="Ketik nama kepala keluarga" aria-label="Cari nama kepala keluarga" class="w-full text-sm bg-slate-50 border border-slate-300 rounded-xl p-3 text-slate-800 focus:outline-emerald-600">
+          <div id="warga-hasil"></div>
+          <button type="button" onclick="bukaFormKeluarga('kotak-form-keluarga')" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">Nama belum ada? Isi data keluarga</button>
+          <p class="text-xs text-slate-500">Yang tampil di sini hanya nama kepala keluarga. Nomor KK, NIK, alamat, dan nomor HP hanya bisa dilihat pengurus. Kalau data keluarga berubah, isi ulang dengan nomor KK yang sama.</p>
+        </div>
+        <div id="kotak-form-keluarga" class="hidden bg-white p-4 sm:p-6 rounded-2xl border border-slate-200 shadow-sm" style="scroll-margin-top:110px"></div>
+      </div>
+    </section>
+
     <!-- 7. LAYANAN SURAT -->
     <section id="page-surat" class="page-content hidden pt-2">
       <div class="max-w-4xl mx-auto space-y-6">
@@ -1003,6 +1022,7 @@ body.di-obrolan main{padding-bottom:0;}
           <span>Bukti Bayar</span><span id="tab-badge-bukti" class="hidden px-1.5 py-0.2 rounded-full text-[9px] font-extrabold bg-rose-600 text-white">0</span>
         </button>
         <button type="button" onclick="pindahTabAdmin('tab-penduduk-adm')" id="btn-tab-penduduk-adm" class="admin-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Data Penduduk</button>
+        <button type="button" onclick="pindahTabAdmin('tab-keluarga-adm')" id="btn-tab-keluarga-adm" class="admin-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Data Keluarga</button>
         <button type="button" onclick="pindahTabAdmin('tab-surat-adm')" id="btn-tab-surat-adm" class="admin-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Status Surat</button>
         <button type="button" onclick="pindahTabAdmin('tab-galeri-adm')" id="btn-tab-galeri-adm" class="admin-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Galeri & Dokumen</button>
         <button type="button" onclick="pindahTabAdmin('tab-lapak-adm')" id="btn-tab-lapak-adm" class="admin-tab-btn px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 hover:bg-slate-100 cursor-pointer">Lapak Warga</button>
@@ -1420,6 +1440,20 @@ body.di-obrolan main{padding-bottom:0;}
           <button type="button" onclick="simpanPenduduk()" class="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold cursor-pointer">Simpan Data Penduduk</button>
           <p class="text-[11px] text-slate-500">Total RW dihitung otomatis dari jumlah seluruh RT. Untuk bulan yang sudah terisi otomatis dari form pendataan warga, tampilan memakai data form; isian manual ini untuk bulan lama atau koreksi.</p>
         </div>
+      </div>
+
+      <!-- TAB: DATA KELUARGA -->
+      <div id="panel-tab-keluarga-adm" class="admin-panel-content hidden space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="bukaFormKeluarga('adm-form-keluarga')" class="px-3 py-2 bg-emerald-700 text-white rounded-xl text-xs font-bold cursor-pointer">Tambah Keluarga</button>
+          <button type="button" id="tombol-tarik-form" onclick="tarikFormLama()" class="px-3 py-2 bg-slate-900 text-white rounded-xl text-xs font-bold cursor-pointer">Tarik Data Google Form Lama</button>
+        </div>
+        <div id="adm-form-keluarga" class="hidden bg-slate-50 p-4 rounded-2xl border border-slate-200"></div>
+        <div class="flex gap-2">
+          <input type="search" id="adm-kel-cari" oninput="renderAdminKeluarga()" placeholder="Cari nama, KK, atau alamat" aria-label="Cari keluarga" class="flex-grow min-w-0 text-sm bg-white border border-slate-300 rounded-xl p-2.5">
+          <select id="adm-kel-saring" onchange="renderAdminKeluarga()" aria-label="Saring" class="text-xs bg-white border border-slate-300 rounded-xl p-2.5"><option value="">Semua</option><option>RT 001</option><option>RT 002</option><option>RT 003</option><option value="kurang">Belum lengkap</option></select>
+        </div>
+        <div id="adm-kel-list" class="space-y-2 max-h-[55vh] overflow-y-auto pr-1"></div>
       </div>
 
       <!-- TAB: STATUS SURAT -->
@@ -3199,6 +3233,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       if (tabId === 'tab-ppob-adm') renderAdminPpob();
       if (tabId === 'tab-penduduk-adm') renderFormPenduduk();
       if (tabId === 'tab-surat-adm') renderAdminSurat();
+      if (tabId === 'tab-keluarga-adm') muatAdminKeluarga();
       if (tabId === 'tab-galeri-adm') renderAdminGaleri();
       if (tabId === 'tab-lapak-adm') renderAdminLapak();
       if (tabId === 'tab-kabar-adm') renderAdminKabar();
@@ -4544,7 +4579,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       }
 
       sel.classList.remove('hidden');
-      var terpilih = sel.value && bulanList.indexOf(sel.value) >= 0 ? sel.value : bulanList[0];
+      var terpilih = bulanList.indexOf(sel.dataset.pilih) >= 0 ? sel.dataset.pilih : bulanList[0];
       sel.innerHTML = bulanList.map(function(b) {
         return '<option value="' + esc(b) + '"' + (b === terpilih ? ' selected' : '') + '>' + esc(labelBulan(b)) + '</option>';
       }).join('');
@@ -4651,6 +4686,181 @@ if (elHp) elHp.textContent = portalData.marquee;
         renderPenduduk();
         alert('Data penduduk ' + labelBulan(bulan) + ' disimpan!');
       });
+    }
+
+    // ===== DATA WARGA =====
+    var daftarWarga = null, keluargaAdmin = null, formKel = null;
+    var KELAS_ISI = 'w-full text-sm bg-slate-50 border border-slate-300 rounded-xl p-2.5 text-slate-800 focus:outline-emerald-600';
+
+    function panggilPenduduk(aksi, x, ok, gagal) {
+      google.script.run.withSuccessHandler(ok).withFailureHandler(function(err) {
+        var p = (err && err.message) || 'Server tidak merespons.';
+        if (/SESI_HABIS/.test(p)) {
+          tokenAdmin = '';
+          gagal('Sesi admin habis. Masukkan password lagi, lalu ulangi.');
+          bukaModalAdmin();
+          return;
+        }
+        if (/tidak dikenal/.test(p)) p = 'Menu ini belum aktif. Pengurus perlu memperbarui Code.gs dulu.';
+        gagal(p);
+      }).penduduk(aksi, x || {}, tokenAdmin);
+    }
+
+    function muatDaftarWarga() {
+      if (!daftarWarga) document.getElementById('warga-hasil').innerHTML = '<p class="text-xs text-slate-500 py-4 text-center">Memuat daftar warga...</p>';
+      panggilPenduduk('daftar', {}, function(d) { daftarWarga = d; renderDaftarWarga(); }, function(p) {
+        if (!daftarWarga) document.getElementById('warga-hasil').innerHTML = '<p class="text-xs text-rose-700 py-4 text-center">' + esc(p) + '</p>';
+      });
+    }
+
+    function renderDaftarWarga() {
+      if (!daftarWarga) return;
+      var q = document.getElementById('warga-cari').value.trim().toUpperCase();
+      var total = 0;
+      var h = RT_LIST.map(function(rt) {
+        var a = (daftarWarga[rt] || []).filter(function(n) { return !q || n.toUpperCase().indexOf(q) >= 0; });
+        total += a.length;
+        if (!a.length) return '';
+        return '<details class="border border-slate-200 rounded-xl mb-2"' + (q ? ' open' : '') + '><summary class="p-3 text-sm font-bold text-slate-900 cursor-pointer">' + rt + ' <span class="font-medium text-slate-500">(' + a.length + ' KK)</span></summary>' +
+          '<ol class="px-3 pb-3 grid sm:grid-cols-2 gap-x-6">' + a.map(function(n, i) {
+            return '<li class="py-2 border-t border-slate-100 text-sm text-slate-800 flex gap-2"><span class="text-slate-400 w-7 shrink-0">' + (i + 1) + '.</span><span class="min-w-0 break-words">' + esc(n) + '</span></li>';
+          }).join('') + '</ol></details>';
+      }).join('');
+      document.getElementById('warga-hasil').innerHTML = total ? h : '<div class="text-center text-sm text-slate-700 bg-slate-50 rounded-xl p-4">' + (q ? 'Nama <b>' + esc(q) + '</b> belum ada di daftar. Silakan isi data keluarga lewat tombol di bawah.' : 'Belum ada data warga. Silakan isi data keluarga Anda.') + '</div>';
+    }
+
+    function pilihan(list, isi, kosong) {
+      return '<option value="">' + kosong + '</option>' + list.map(function(o) { return '<option' + (o === isi ? ' selected' : '') + '>' + esc(o) + '</option>'; }).join('');
+    }
+
+    function htmlOrang(o, kepala, admin) {
+      o = o || {};
+      var hub = ['Istri', 'Suami', 'Anak', 'Orang Tua', 'Menantu', 'Cucu', 'Famili Lain'];
+      var lbl = function(t, isi, kelas) { return '<label class="block text-xs font-bold text-slate-700 ' + (kelas || '') + '"><span class="block mb-1">' + t + '</span>' + isi + '</label>'; };
+      return '<div class="kel-orang border border-slate-200 rounded-xl p-3 mb-3"><div class="flex justify-between items-center mb-2"><b class="text-sm text-slate-900">' + (kepala ? 'Kepala keluarga' : 'Anggota keluarga') + '</b>' +
+        (kepala ? '' : '<button type="button" onclick="this.closest(\'.kel-orang\').remove()" class="px-2 py-1 text-xs font-bold text-rose-700 cursor-pointer">Hapus</button>') + '</div>' +
+        '<div class="grid grid-cols-2 gap-3">' +
+        lbl('Nama lengkap', '<input data-k="nama" required maxlength="60" autocomplete="off" style="text-transform:uppercase" value="' + esc(o.nama || '') + '" class="' + KELAS_ISI + '">', 'col-span-2') +
+        (kepala ? '' : lbl('Hubungan', '<select data-k="hub" required class="' + KELAS_ISI + '">' + pilihan(hub, o.hub, 'Pilih') + '</select>')) +
+        lbl('Jenis kelamin', '<select data-k="jk" required class="' + KELAS_ISI + '">' + pilihan(['Laki-laki', 'Perempuan'], o.jk, 'Pilih') + '</select>', kepala ? 'col-span-2' : '') +
+        lbl('NIK' + (kepala && !admin ? '' : ' (boleh kosong)'), '<input data-k="nik" ' + (kepala && !admin ? 'required ' : '') + 'inputmode="numeric" pattern="[0-9]{16}" maxlength="16" title="NIK harus 16 angka" autocomplete="off" value="' + esc(o.nik || '') + '" class="' + KELAS_ISI + '">', 'col-span-2') +
+        lbl('Tempat lahir', '<input data-k="tempat" maxlength="40" autocomplete="off" value="' + esc(o.tempat || '') + '" class="' + KELAS_ISI + '">') +
+        lbl('Tanggal lahir', '<input data-k="lahir" maxlength="30" type="' + (!o.lahir || /^\d{4}-\d\d-\d\d$/.test(o.lahir) ? 'date' : 'text') + '" value="' + esc(o.lahir || '') + '" class="' + KELAS_ISI + '">') +
+        '</div></div>';
+    }
+
+    function bukaFormKeluarga(kotak, k) {
+      var admin = kotak === 'adm-form-keluarga';
+      ['kotak-form-keluarga', 'adm-form-keluarga'].forEach(function(id) { var e = document.getElementById(id); e.innerHTML = ''; e.classList.add('hidden'); });
+      formKel = { kotak: kotak, admin: admin, lama: k ? k.kk : '' };
+      var orang = k ? k.orang.slice() : [];
+      var ik = orang.findIndex(function(o) { return o.hub === 'Kepala Keluarga'; });
+      var kep = orang.length ? orang.splice(ik < 0 ? 0 : ik, 1)[0] : { nama: admin ? '' : document.getElementById('warga-cari').value.trim().toUpperCase() };
+      var kk = k && !/^TANPA/.test(k.kk) ? k.kk.replace(/-.*/, '') : '';
+      var el = document.getElementById(kotak);
+      el.innerHTML = '<form onsubmit="kirimKeluarga(event)"><div class="flex justify-between items-center mb-3"><h3 class="text-base font-bold text-slate-900">' + (k ? 'Betulkan Data Keluarga' : 'Isi Data Keluarga') + '</h3><button type="button" onclick="tutupFormKeluarga()" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold cursor-pointer">Tutup</button></div>' +
+        '<div class="grid grid-cols-2 gap-3 mb-3">' +
+        '<label class="block text-xs font-bold text-slate-700"><span class="block mb-1">RT</span><select id="kel-rt" required class="' + KELAS_ISI + '">' + pilihan(RT_LIST, k ? k.rt : '', 'Pilih') + '</select></label>' +
+        '<label class="block text-xs font-bold text-slate-700"><span class="block mb-1">No. HP / WA</span><input id="kel-hp" type="tel" maxlength="16" autocomplete="off" value="' + esc(k ? k.hp : '') + '" class="' + KELAS_ISI + '"></label>' +
+        '<label class="block text-xs font-bold text-slate-700 col-span-2"><span class="block mb-1">Nomor KK (16 angka)' + (admin ? ', boleh kosong' : '') + '</span><input id="kel-kk" ' + (admin ? '' : 'required ') + 'inputmode="numeric" pattern="[0-9]{16}" maxlength="16" title="Nomor KK harus 16 angka" autocomplete="off" value="' + esc(kk) + '" class="' + KELAS_ISI + '"></label>' +
+        '<label class="block text-xs font-bold text-slate-700 col-span-2"><span class="block mb-1">Alamat</span><input id="kel-alamat" maxlength="120" autocomplete="off" value="' + esc(k ? k.alamat : '') + '" class="' + KELAS_ISI + '"></label></div>' +
+        '<div id="kel-daftar">' + htmlOrang(kep, true, admin) + orang.map(function(o) { return htmlOrang(o, false, admin); }).join('') + '</div>' +
+        '<button type="button" onclick="document.getElementById(\'kel-daftar\').insertAdjacentHTML(\'beforeend\', htmlOrang(null, false, formKel.admin))" class="w-full py-2.5 mb-3 rounded-xl border border-emerald-700 text-emerald-700 text-sm font-bold cursor-pointer">+ Tambah anggota keluarga</button>' +
+        '<button type="submit" id="kel-kirim" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm cursor-pointer">Simpan Data Keluarga</button></form>';
+      el.classList.remove('hidden');
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function tutupFormKeluarga() {
+      if (!formKel) return;
+      var e = document.getElementById(formKel.kotak);
+      e.innerHTML = '';
+      e.classList.add('hidden');
+      formKel = null;
+    }
+
+    function kirimKeluarga(e) {
+      e.preventDefault();
+      var btn = document.getElementById('kel-kirim');
+      if (btn.disabled) return;
+      var isi = function(id) { return document.getElementById(id).value.trim(); };
+      var x = { rt: isi('kel-rt'), kk: isi('kel-kk'), hp: isi('kel-hp'), alamat: isi('kel-alamat'), lama: formKel.lama, orang: [] };
+      document.querySelectorAll('#kel-daftar .kel-orang').forEach(function(b) {
+        var o = {};
+        b.querySelectorAll('[data-k]').forEach(function(i) { o[i.getAttribute('data-k')] = i.value.trim(); });
+        x.orang.push(o);
+      });
+      var admin = formKel.admin;
+      btn.disabled = true;
+      btn.textContent = 'Menyimpan...';
+      panggilPenduduk(admin ? 'simpan' : 'kirim', x, function() {
+        tutupFormKeluarga();
+        document.getElementById('warga-cari').value = '';
+        if (admin) muatAdminKeluarga();
+        muatDaftarWarga();
+        muatRekapPenduduk();
+        alert('Data keluarga sudah tersimpan. Terima kasih.');
+      }, function(p) {
+        btn.disabled = false;
+        btn.textContent = 'Simpan Data Keluarga';
+        alert('BELUM tersimpan. ' + p);
+      });
+    }
+
+    function muatAdminKeluarga() {
+      var box = document.getElementById('adm-kel-list');
+      if (!keluargaAdmin) box.innerHTML = '<div class="text-xs text-slate-500">Memuat data...</div>';
+      panggilPenduduk('semua', {}, function(d) {
+        keluargaAdmin = d.map(function(k) {
+          k.kepala = k.orang.find(function(o) { return o.hub === 'Kepala Keluarga'; }) || k.orang[0];
+          k.kurang = [];
+          if (!k.rt) k.kurang.push('RT');
+          if (!/^\d{16}$/.test(k.kk)) k.kurang.push('No. KK');
+          if (k.kepala.nik.length !== 16) k.kurang.push('NIK kepala');
+          var j = k.orang.filter(function(o) { return !o.jk; }).length;
+          if (j) k.kurang.push('jenis kelamin ' + j + ' orang');
+          return k;
+        }).sort(function(a, b) { return (a.rt + a.kepala.nama).localeCompare(b.rt + b.kepala.nama); });
+        renderAdminKeluarga();
+      }, function(p) { box.innerHTML = '<div class="text-xs text-rose-700">' + esc(p) + '</div>'; });
+    }
+
+    function renderAdminKeluarga() {
+      if (!keluargaAdmin) return;
+      var q = document.getElementById('adm-kel-cari').value.trim().toUpperCase();
+      var f = document.getElementById('adm-kel-saring').value;
+      var a = keluargaAdmin.filter(function(k) {
+        if (f === 'kurang' ? !k.kurang.length : (f && k.rt !== f)) return false;
+        return !q || (k.kk + ' ' + k.alamat + ' ' + k.orang.map(function(o) { return o.nama; }).join(' ')).toUpperCase().indexOf(q) >= 0;
+      });
+      document.getElementById('adm-kel-list').innerHTML = '<div class="text-xs font-bold text-slate-700">' + a.length + ' KK, ' + a.reduce(function(n, k) { return n + k.orang.length; }, 0) + ' jiwa</div>' + a.map(function(k) {
+        var i = keluargaAdmin.indexOf(k);
+        return '<details class="bg-white border border-slate-200 rounded-xl"><summary class="p-3 cursor-pointer text-sm"><b class="text-slate-900">' + esc(k.kepala.nama) + '</b> <span class="text-xs text-slate-500">' + esc(k.rt || 'RT belum diisi') + ', ' + k.orang.length + ' jiwa</span>' +
+          (k.kurang.length ? '<span class="block text-xs text-rose-700 mt-1">Belum lengkap: ' + esc(k.kurang.join(', ')) + '</span>' : '') + '</summary>' +
+          '<div class="px-3 pb-3 text-xs text-slate-700 space-y-1"><div>No. KK: ' + esc(/^TANPA/.test(k.kk) ? 'belum ada' : k.kk) + '</div><div>Alamat: ' + esc(k.alamat || '-') + '</div><div>HP: ' + esc(k.hp || '-') + '</div><div>Sumber: ' + esc(k.asal || '-') + ', ' + new Date(k.waktu).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) + '</div>' +
+          '<ul class="border-t border-slate-100 pt-1">' + k.orang.map(function(o) { return '<li class="py-0.5">' + esc(o.nama) + ' (' + esc(o.hub) + (o.jk ? ', ' + esc(o.jk) : '') + ')</li>'; }).join('') + '</ul>' +
+          '<div class="flex gap-2 pt-1"><button type="button" onclick="bukaFormKeluarga(\'adm-form-keluarga\', keluargaAdmin[' + i + '])" class="px-3 py-1.5 bg-emerald-700 text-white rounded-lg font-bold cursor-pointer">Betulkan</button><button type="button" onclick="hapusKeluarga(' + i + ')" class="px-3 py-1.5 bg-rose-600 text-white rounded-lg font-bold cursor-pointer">Hapus</button></div></div></details>';
+      }).join('');
+    }
+
+    function hapusKeluarga(i) {
+      var k = keluargaAdmin[i];
+      if (!confirm('Hapus data keluarga ' + k.kepala.nama + ' (' + k.orang.length + ' jiwa)? Data yang dihapus tidak bisa dikembalikan dari portal.')) return;
+      panggilPenduduk('hapus', { kk: k.kk }, function() { muatAdminKeluarga(); muatRekapPenduduk(); }, function(p) { alert('BELUM terhapus. ' + p); });
+    }
+
+    function tarikFormLama() {
+      if (!confirm('Pindahkan data warga dari Google Form lama ke portal? Yang sudah ada di portal tidak akan dobel.')) return;
+      var btn = document.getElementById('tombol-tarik-form');
+      var pulih = function() { btn.disabled = false; btn.textContent = 'Tarik Data Google Form Lama'; };
+      btn.disabled = true;
+      btn.textContent = 'Memindahkan data...';
+      panggilPenduduk('tarik', {}, function(r) {
+        pulih();
+        muatAdminKeluarga();
+        muatRekapPenduduk();
+        alert(r.kk + ' KK (' + r.jiwa + ' jiwa) sudah dipindahkan. ' + r.dilewati + ' isian dilewati karena dobel atau sudah ada.');
+      }, function(p) { pulih(); alert('BELUM dipindahkan. ' + p); });
     }
 
     // ===== SURAT LANGSUNG JADI PDF =====
@@ -6244,6 +6454,7 @@ if (elHp) elHp.textContent = portalData.marquee;
     // ===== TAMPILAN ALA APLIKASI (Shopee-style) =====
 var MENU_APP = [
   ['pengurus',   'Pengurus',   'ph-users',              'bg-emerald-50 text-emerald-700'],
+  ['warga',      'Data Warga', 'ph-house-line',         'bg-emerald-50 text-emerald-700'],
   ['keuangan',   'Kas',        'ph-wallet',             'bg-emerald-50 text-emerald-700'],
   ['iuran',      'Iuran',      'ph-receipt',            'bg-emerald-50 text-emerald-700'],
   ['bayar',      'Bayar Iuran','ph-qr-code',            'bg-emerald-50 text-emerald-700'],
@@ -6297,6 +6508,7 @@ function updateBottomNav(id) {
 var _pindahHalamanAsli = pindahHalaman;
 pindahHalaman = function(id, isBackAction) {
   _pindahHalamanAsli(id, isBackAction);
+  if (id === 'warga') muatDaftarWarga();
   updateBottomNav(id);
 };
 // Pindahkan blok ke halaman menu saat di HP, kembalikan saat di laptop

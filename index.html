@@ -134,6 +134,7 @@ main button.bg-slate-900:hover,main a.bg-slate-900:hover{background-color:rgb(va
 .ob-foto img{display:block;width:100%;max-width:260px;max-height:260px;object-fit:cover;}
 .ob-kaki{display:flex;justify-content:flex-end;align-items:center;gap:.5rem;font-size:11px;color:rgb(var(--sl-500));margin-top:.1rem;}
 .ob-balas{font-weight:700;font-size:12px;color:rgb(var(--em-700));margin-right:auto;padding:.35rem .5rem .35rem 0;cursor:pointer;}
+.ob-gagal{color:#9F2D2D;font-size:12px;font-weight:700;padding:.35rem 0;cursor:pointer;text-align:right;}
 .obrolan-ketik{background:#fff;border-top:1px solid rgb(var(--sl-200));padding:.5rem .6rem .6rem;}
 .obrolan-pita:not(.hidden){display:flex;align-items:center;gap:.6rem;font-size:13px;color:rgb(var(--em-900));background:rgb(var(--em-50));border-radius:10px;padding:.35rem .35rem .35rem .75rem;margin-bottom:.45rem;}
 .obrolan-silang{flex:none;width:34px;height:34px;display:grid;place-items:center;cursor:pointer;}
@@ -1956,6 +1957,7 @@ body.di-obrolan main{padding-bottom:0;}
         normalisasiDataHero();
         renderSemua();
         pulihkanTombolGagal();
+        if (saatGagalSimpan) { var fg = saatGagalSimpan; saatGagalSimpan = null; fg(err); }
         if (err && /SESI_HABIS/.test(err.message || '')) {
           tokenAdmin = '';
           alert('BELUM tersimpan karena sesi admin habis. Masukkan password lagi, lalu tekan simpan sekali lagi.');
@@ -2787,11 +2789,18 @@ if (elHp) elHp.textContent = portalData.marquee;
         pesan.push({ t: t, a: a });
         (a.balasan || []).forEach(function(b) { pesan.push({ t: waktuBalasan(b, t), a: a, b: b }); });
       });
+      antreanObrolan.forEach(function(q) {
+        var a = q.balas ? (portalData.aspirasi || []).find(function(x) { return Number(x.id) === q.balas; }) : q;
+        if (a) pesan.push({ t: q.t, a: a, b: q.balas ? { penjawab: 'Pengurus ' + a.tujuan, pesan: q.pesan } : null, q: q });
+      });
       pesan.sort(function(x, y) { return x.t - y.t; });
 
       var hari = '';
       var html = pesan.map(function(p) {
         var a = p.a, b = p.b, h = '';
+        var ket = !p.q ? '' : (p.q.st === 'gagal'
+          ? '<button type="button" class="ob-gagal" onclick="ulangiKirim(' + p.q.k + ')">Belum terkirim. Ketuk untuk kirim ulang</button>'
+          : '<span>Mengirim</span><i class="ph ph-clock"></i>');
         var iso = new Date(p.t + 7 * 3600000).toISOString().slice(0, 10);
         if (iso !== hari) { hari = iso; h = '<div class="ob-tgl">' + esc(labelHariObrolan(iso)) + '</div>'; }
         if (b) {
@@ -2799,9 +2808,9 @@ if (elHp) elHp.textContent = portalData.marquee;
             '<div class="ob-nama" style="color:rgb(var(--em-700))">' + esc(b.penjawab) + ' <i class="ph ph-seal-check"></i></div>' +
             '<div class="ob-kutip"><b>' + esc(a.nama) + '</b><span>' + esc(a.pesan) + '</span></div>' +
             '<div class="ob-pesan">' + esc(b.pesan) + '</div>' +
-            '<div class="ob-kaki"><span>' + jamWIB(p.t) + '</span></div></div>';
+            '<div class="ob-kaki">' + (ket || '<span>' + jamWIB(p.t) + '</span>') + '</div></div>';
         }
-        var saya = !tokenAdmin && punyaSaya.indexOf(Number(a.id)) >= 0;
+        var saya = !!p.q || (!tokenAdmin && punyaSaya.indexOf(Number(a.id)) >= 0);
         var nama = String(a.nama || 'Warga');
         var k = 0;
         for (var i = 0; i < nama.length; i++) k = (k * 31 + nama.charCodeAt(i)) % 997;
@@ -2809,10 +2818,10 @@ if (elHp) elHp.textContent = portalData.marquee;
         var st = a.status === 'Diproses' ? 'Sedang diurus' : (a.status === 'Selesai' ? 'Sudah beres' : (ada ? '' : 'Menunggu dibalas'));
         return h + '<div class="ob' + (saya ? ' saya' : '') + '">' +
           '<div class="ob-nama" style="color:' + WARNA_NAMA[k % WARNA_NAMA.length] + '">' + (saya ? 'Anda' : esc(nama)) + ' <small>ke ' + esc(a.tujuan) + '</small></div>' +
-          (a.foto ? '<button type="button" onclick="bukaFotoObrolan(this)" class="ob-foto cursor-pointer"><img src="' + esc(safeUrl(a.foto)) + '" alt="Foto dari ' + esc(nama) + '" loading="lazy"></button>' : '') +
+          (a.foto ? '<button type="button" onclick="bukaFotoObrolan(this)" class="ob-foto cursor-pointer"><img src="' + esc(p.q ? a.foto : safeUrl(a.foto)) + '" alt="Foto dari ' + esc(nama) + '" loading="lazy"></button>' : '') +
           '<div class="ob-pesan">' + esc(a.pesan) + '</div>' +
-          '<div class="ob-kaki">' + (tokenAdmin ? '<button type="button" class="ob-balas" onclick="mulaiBalas(' + Number(a.id) + ')">Balas</button>' : '') +
-          (st ? '<span>' + st + '</span>' : '') + '<span>' + jamWIB(p.t) + '</span></div></div>';
+          '<div class="ob-kaki">' + (ket ? ket + '</div></div>' : (tokenAdmin ? '<button type="button" class="ob-balas" onclick="mulaiBalas(' + Number(a.id) + ')">Balas</button>' : '') +
+          (st ? '<span>' + st + '</span>' : '') + '<span>' + jamWIB(p.t) + '</span></div></div>');
       }).join('') || '<div class="m-auto text-center text-sm text-slate-500 px-6">Belum ada obrolan. Silakan mulai menyapa.</div>';
 
       if (html !== htmlObrolan) {
@@ -2847,22 +2856,6 @@ if (elHp) elHp.textContent = portalData.marquee;
       balasUntuk = null;
       document.getElementById('obrolan-balas').classList.add('hidden');
       aturModePengurus();
-    }
-    function kirimBalasanObrolan() {
-      var ta = document.getElementById('asp-pesan');
-      var a = (portalData.aspirasi || []).find(function(x) { return Number(x.id) === balasUntuk; });
-      if (!a) { bukaTombol(); alert('Tekan tombol Balas di pesan warga yang mau dijawab.'); return; }
-      if (!a.balasan) a.balasan = [];
-      a.balasan.push(buatBalasan(a, ta.value.trim()));
-      if (a.status === 'Menunggu') a.status = 'Diproses';
-      simpanKeSheets(function() {
-        bukaTombol();
-        ta.value = '';
-        tinggiPesan();
-        batalBalas();
-        renderAspirasi();
-        keBawahObrolan();
-      });
     }
     function buatBalasan(it, isi) {
       var w = new Date(Date.now() + 7 * 3600000);
@@ -2900,58 +2893,108 @@ if (elHp) elHp.textContent = portalData.marquee;
       box.classList.remove('hidden');
     }
 
-    function kirimAspirasi(e) {
-      e.preventDefault();
-      kunciTombol(e);
-      if (tokenAdmin) { kirimBalasanObrolan(); return; }
-      simpanSiapa();
-      if (!portalData.aspirasi) portalData.aspirasi = [];
+    // Pesan langsung tampil, pengiriman ke server berjalan di belakang satu per satu
+    var antreanObrolan = [];
+    var sedangKirimObrolan = false;
+    var saatGagalSimpan = null;
 
-      function kirimAspirasiFinal(urlFoto) {
-        if (typeof google === 'undefined' || !google.script || !google.script.run) {
-          bukaTombol();
-          alert('Pesan hanya bisa dikirim lewat portal resmi.');
-          return;
-        }
+    function tambahAntrean(it) {
+      it.k = Date.now() + Math.random();
+      it.t = Date.now();
+      it.st = 'kirim';
+      antreanObrolan.push(it);
+      var ta = document.getElementById('asp-pesan');
+      ta.value = '';
+      tinggiPesan();
+      buangFotoAspirasi();
+      document.getElementById('box-wa-aduan').classList.add('hidden');
+      renderAspirasi();
+      keBawahObrolan();
+      jalankanAntrean();
+    }
+    function ulangiKirim(k) {
+      var it = antreanObrolan.find(function(x) { return x.k === k; });
+      if (!it) return;
+      it.st = 'kirim';
+      renderAspirasi();
+      jalankanAntrean();
+    }
+    function jalankanAntrean() {
+      if (sedangKirimObrolan) return;
+      var it = antreanObrolan.find(function(x) { return x.st === 'kirim'; });
+      if (!it) return;
+      sedangKirimObrolan = true;
+      function beres(aduanBaru) {
+        antreanObrolan = antreanObrolan.filter(function(x) { return x !== it; });
+        sedangKirimObrolan = false;
+        renderAspirasi();
+        if (aduanBaru) tampilkanLinkWaAduan(aduanBaru);
+        keBawahObrolan();
+        jalankanAntrean();
+      }
+      function gagal(err) {
+        it.st = 'gagal';
+        it.sebab = (err && err.message) || '';
+        sedangKirimObrolan = false;
+        renderAspirasi();
+        jalankanAntrean();
+      }
+      if (typeof google === 'undefined' || !google.script || !google.script.run) { gagal({ message: 'Buka lewat portal resmi.' }); return; }
+      if (it.balas) { kirimBalasanAntrean(it, beres, gagal); return; }
+
+      function kirimTeks(urlFoto) {
         google.script.run.withSuccessHandler(function(aduanBaru) {
           if (!Array.isArray(portalData.aspirasi)) portalData.aspirasi = [];
-          portalData.aspirasi.unshift(aduanBaru);
-          if (dataDasar) dataDasar.aspirasi = [salin(aduanBaru)].concat(dataDasar.aspirasi || []);
-          simpanCache();
-          bukaTombol();
+          if (!portalData.aspirasi.some(function(x) { return Number(x.id) === Number(aduanBaru.id); })) {
+            portalData.aspirasi.unshift(aduanBaru);
+            if (dataDasar) dataDasar.aspirasi = [salin(aduanBaru)].concat(dataDasar.aspirasi || []);
+            simpanCache();
+          }
           simpanLokal('OBROLAN_SAYA', bacaLokal('OBROLAN_SAYA', []).concat(Number(aduanBaru.id)).slice(-200));
-          document.getElementById('asp-pesan').value = '';
-          tinggiPesan();
-          buangFotoAspirasi();
-          renderAspirasi();
-          tampilkanLinkWaAduan(aduanBaru);
-          keBawahObrolan();
-        }).withFailureHandler(function(err) {
-          bukaTombol();
-          alert('Pesan BELUM terkirim: ' + err.message);
-        }).kirimAduanWarga({
-          nama: document.getElementById('asp-nama').value,
-          tujuan: document.getElementById('asp-tujuan').value,
-          pesan: document.getElementById('asp-pesan').value,
-          foto: urlFoto
-        });
+          beres(aduanBaru);
+        }).withFailureHandler(gagal).kirimAduanWarga({ nama: it.nama, tujuan: it.tujuan, pesan: it.pesan, foto: urlFoto });
       }
-
-      if (tempFotoAspirasi) {
-        if (typeof google !== 'undefined' && google.script && google.script.run) {
-          google.script.run
-            .withSuccessHandler(function(urlDrive) {
-              kirimAspirasiFinal(urlDrive);
-            })
-            .withFailureHandler(function(err) {
-              bukaTombol();
-              alert('Gagal simpan foto bukti: ' + err.message);
-            })
-            .uploadGambarKeDrive(tempFotoAspirasi, 'Bukti_' + Date.now() + '.jpg');
-        }
+      if (it.foto && !it.urlFoto) {
+        google.script.run.withSuccessHandler(function(url) { it.urlFoto = url; kirimTeks(url); })
+          .withFailureHandler(gagal).uploadGambarKeDrive(it.foto, 'Bukti_' + Date.now() + '.jpg');
       } else {
-        kirimAspirasiFinal('');
+        kirimTeks(it.urlFoto || '');
       }
+    }
+    function kirimBalasanAntrean(it, beres, gagal) {
+      var a = (portalData.aspirasi || []).find(function(x) { return Number(x.id) === it.balas; });
+      if (!a) { gagal({ message: 'Pesan warga tidak ditemukan.' }); return; }
+      var asal = { b: a.balasan, s: a.status };
+      a.balasan = (a.balasan || []).concat(buatBalasan(a, it.pesan));
+      if (a.status === 'Menunggu') a.status = 'Diproses';
+      saatGagalSimpan = gagal;
+      simpanKeSheets(function() { saatGagalSimpan = null; beres(); });
+      // Salinan sudah diambil di atas. Tampilan memakai antrean sampai server menjawab.
+      a.balasan = asal.b;
+      a.status = asal.s;
+    }
+    window.addEventListener('beforeunload', function(e) {
+      if (antreanObrolan.some(function(x) { return x.st === 'kirim'; })) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    function kirimAspirasi(e) {
+      e.preventDefault();
+      var isi = document.getElementById('asp-pesan').value.trim();
+      if (!isi) return;
+      if (tokenAdmin) {
+        if (!balasUntuk) { alert('Tekan tombol Balas di pesan warga yang mau dijawab.'); return; }
+        var id = balasUntuk;
+        batalBalas();
+        tambahAntrean({ balas: id, pesan: isi });
+        return;
+      }
+      simpanSiapa();
+      tambahAntrean({
+        nama: document.getElementById('asp-nama').value.trim(),
+        tujuan: document.getElementById('asp-tujuan').value,
+        pesan: isi,
+        foto: tempFotoAspirasi
+      });
     }
 
     function renderKelolaAspirasiAdmin() {
@@ -5938,10 +5981,19 @@ if (elHp) elHp.textContent = portalData.marquee;
     }
 
     // Pengecekan otomatis bila ada pembaruan data dari admin lain
+    // Saat halaman Obrolan terbuka, pesan baru dicek lebih sering
+    var hitungCek = 0;
+    var sedangCek = 0;
     setInterval(function() {
+      hitungCek++;
+      if (document.hidden || Date.now() - sedangCek < 15000) return;
+      if (hitungCek % 3 && !document.body.classList.contains('di-obrolan')) return;
       if (typeof google !== 'undefined' && google.script && google.script.run) {
+        sedangCek = Date.now();
         google.script.run
+          .withFailureHandler(function() { sedangCek = 0; })
           .withSuccessHandler(function(serverTimestamp) {
+            sedangCek = 0;
             var localTimestamp = localStorage.getItem('PORTAL_LAST_TS') || "0";
             if (serverTimestamp && serverTimestamp !== localTimestamp) {
               localStorage.setItem('PORTAL_LAST_TS', serverTimestamp);
@@ -5950,7 +6002,7 @@ if (elHp) elHp.textContent = portalData.marquee;
           })
           .cekVersiData();
       }
-    }, 20000);
+    }, 7000);
 
     // Perbarui data penduduk otomatis tiap 1 menit
     setInterval(muatRekapPenduduk, 60000);

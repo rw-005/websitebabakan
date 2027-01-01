@@ -1015,6 +1015,7 @@ body.di-obrolan main{padding-bottom:0;}
       <!-- Menu Admin -->
       <nav id="adm-menu" aria-label="Menu pengurus"><div class="adm-grup">Data warga</div><div class="adm-grid">
           <button type="button" onclick="pindahTabAdmin('tab-keluarga-adm')" id="btn-tab-keluarga-adm" class="admin-tab-btn"><i class="ph ph-house-line"></i><span class="adm-label">Data Keluarga</span></button>
+          <button type="button" onclick="pindahTabAdmin('tab-umur-adm')" id="btn-tab-umur-adm" class="admin-tab-btn"><i class="ph ph-users-three"></i><span class="adm-label">Umur Warga</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-mutasi-adm')" id="btn-tab-mutasi-adm" class="admin-tab-btn"><i class="ph ph-arrows-left-right"></i><span class="adm-label">Lahir, Meninggal, Pindah</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-surat-adm')" id="btn-tab-surat-adm" class="admin-tab-btn"><i class="ph ph-envelope-open"></i><span class="adm-label">Status Surat</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-suratdibuat-adm')" id="btn-tab-suratdibuat-adm" class="admin-tab-btn"><i class="ph ph-files"></i><span class="adm-label">Daftar Surat Warga</span></button>
@@ -1469,6 +1470,16 @@ body.di-obrolan main{padding-bottom:0;}
           <select id="adm-kel-saring" onchange="renderAdminKeluarga()" aria-label="Saring" class="text-xs bg-white border border-slate-300 rounded-xl p-2.5"><option value="">Semua</option><option>RT 001</option><option>RT 002</option><option>RT 003</option><option value="kurang">Belum lengkap</option></select>
         </div>
         <div id="adm-kel-list" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB: UMUR WARGA -->
+      <div id="panel-tab-umur-adm" class="admin-panel-content hidden space-y-3">
+        <select id="um-rt" onchange="renderUmur()" aria-label="RT" class="w-full text-sm bg-white border border-slate-300 rounded-xl p-2.5"><option value="">Semua RT</option><option>RT 001</option><option>RT 002</option><option>RT 003</option></select>
+        <div id="um-grup" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2"><h4 id="um-judul" class="font-bold text-sm text-slate-900"></h4><button type="button" onclick="unduhExcelUmur()" class="shrink-0 px-3 py-2 bg-white border border-emerald-700 text-emerald-700 rounded-xl text-xs font-bold cursor-pointer">Download Excel</button></div>
+          <div id="um-list"></div>
+        </div>
       </div>
 
       <!-- TAB: MUTASI WARGA -->
@@ -3287,6 +3298,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       if (tabId === 'tab-surat-adm') renderAdminSurat();
       if (tabId === 'tab-keluarga-adm') muatAdminKeluarga();
       if (tabId === 'tab-mutasi-adm') bukaMutasi();
+      if (tabId === 'tab-umur-adm') muatUmur();
       if (tabId === 'tab-suratdibuat-adm') muatSuratDibuat();
       if (tabId === 'tab-galeri-adm') renderAdminGaleri();
       if (tabId === 'tab-lapak-adm') renderAdminLapak();
@@ -5064,6 +5076,95 @@ if (elHp) elHp.textContent = portalData.marquee;
         tulis('Dicetak ' + tanggalSurat(tanggalISO(new Date())), L + W, 202, 8.5, false, { align: 'right' });
       }
       return d;
+    }
+
+    // ===== UMUR WARGA =====
+    var KELOMPOK_UMUR = [['Balita', 0, 4], ['Anak', 5, 11], ['Remaja', 12, 17], ['Pemuda', 18, 25], ['Dewasa', 26, 59], ['Lansia', 60, 120]];
+    var umurPilih = 'Balita', wargaUmur = [];
+
+    function hitungUmur(th, bl, tg) {
+      var b = new Date(th, bl - 1, tg), k = new Date();
+      if (b.getMonth() !== bl - 1 || b > k) return null;
+      var u = k.getFullYear() - th;
+      if (k.getMonth() < bl - 1 || (k.getMonth() === bl - 1 && k.getDate() < tg)) u--;
+      return u > 120 ? null : u;
+    }
+
+    // Tanggal lahir ada di angka ke-7 sampai 12 NIK (perempuan: tanggal + 40)
+    function umurDariNik(nik) {
+      if (!/^\d{16}$/.test(nik || '')) return null;
+      var tg = Number(nik.slice(6, 8)), th = Number(nik.slice(10, 12));
+      if (tg > 40) tg -= 40;
+      return hitungUmur((th <= new Date().getFullYear() % 100 ? 2000 : 1900) + th, Number(nik.slice(8, 10)), tg);
+    }
+
+    function umurOrang(o) {
+      var m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(o.lahir || '');
+      var a = m ? hitungUmur(Number(m[1]), Number(m[2]), Number(m[3])) : null, b = umurDariNik(o.nik);
+      var beda = a !== null && b !== null && Math.abs(a - b) > 1;
+      // Orang tua tercatat di bawah 15 tahun: salah ketik, pakai NIK
+      if (a !== null && a < 15 && /^(Kepala Keluarga|Istri|Suami|Orang Tua|Menantu)$/.test(o.hub)) a = null;
+      return { umur: a !== null ? a : b, beda: beda };
+    }
+
+    function muatUmur() {
+      document.getElementById('um-list').innerHTML = '<p class="text-sm text-slate-600">Memuat data...</p>';
+      muatAdminKeluarga(function() {
+        wargaUmur = [];
+        keluargaAdmin.forEach(function(k) {
+          k.orang.forEach(function(o) {
+            var u = umurOrang(o);
+            var g = u.umur === null ? 'Belum diketahui' : KELOMPOK_UMUR.find(function(x) { return u.umur >= x[1] && u.umur <= x[2]; })[0];
+            wargaUmur.push({ k: k, o: o, umur: u.umur, beda: u.beda, grup: g });
+          });
+        });
+        renderUmur();
+      });
+    }
+
+    function pilihUmur(n) { umurPilih = n; renderUmur(); document.getElementById('um-judul').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+    function umurTampil() {
+      var rt = document.getElementById('um-rt').value;
+      return wargaUmur.filter(function(w) { return !rt || w.k.rt === rt; });
+    }
+
+    function isiUmur() {
+      return umurTampil().filter(function(w) { return umurPilih === 'Beda dengan NIK' ? w.beda : w.grup === umurPilih; }).sort(function(a, b) { return (a.umur - b.umur) || a.o.nama.localeCompare(b.o.nama); });
+    }
+
+    function renderUmur() {
+      var a = umurTampil();
+      var tombol = KELOMPOK_UMUR.map(function(x) { return [x[0], x[0] === 'Lansia' ? '60 tahun ke atas' : x[1] + '-' + x[2] + ' tahun']; }).concat([['Belum diketahui', 'perlu dilengkapi'], ['Beda dengan NIK', 'perlu dicek']]);
+      document.getElementById('um-grup').innerHTML = tombol.map(function(t) {
+        var n = a.filter(function(w) { return t[0] === 'Beda dengan NIK' ? w.beda : w.grup === t[0]; }).length, p = t[0] === umurPilih;
+        return '<button type="button" onclick="pilihUmur(\'' + t[0] + '\')" aria-pressed="' + p + '" class="text-left rounded-2xl border p-3 cursor-pointer ' + (p ? 'border-emerald-700 bg-emerald-50' : 'border-slate-200 bg-white') + '"><span class="block text-xl font-bold text-slate-900">' + n + '</span><span class="block text-sm font-semibold text-slate-800">' + t[0] + '</span><span class="block text-xs text-slate-600">' + t[1] + '</span></button>';
+      }).join('');
+      var d = isiUmur();
+      document.getElementById('um-judul').textContent = umurPilih + ' (' + d.length + ' orang)';
+      document.getElementById('um-list').innerHTML = d.length ? d.map(function(w) {
+        var perlu = umurPilih === 'Belum diketahui' || umurPilih === 'Beda dengan NIK';
+        return '<div class="border-t border-slate-200 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><div class="text-sm font-bold text-slate-900 break-words">' + esc(w.o.nama) + '</div><div class="text-xs text-slate-600">' + esc((w.k.rt || 'RT belum diisi') + ', ' + (w.o === w.k.kepala ? 'kepala keluarga' : w.o.hub + ' di keluarga ' + w.k.kepala.nama)) + '</div></div>' +
+          (perlu ? '<button type="button" onclick="lengkapiUmur(' + wargaUmur.indexOf(w) + ')" class="shrink-0 px-3 py-2 bg-emerald-700 text-white rounded-lg text-xs font-bold cursor-pointer">Lengkapi</button>' : '<span class="shrink-0 text-sm font-bold text-emerald-800">' + w.umur + ' th</span>') + '</div>';
+      }).join('') : '<p class="text-sm text-slate-600">Tidak ada.</p>';
+    }
+
+    function lengkapiUmur(i) {
+      var k = wargaUmur[i].k;
+      pindahTabAdmin('tab-keluarga-adm');
+      bukaFormKeluarga('adm-form-keluarga', k);
+    }
+
+    function unduhExcelUmur() {
+      var d = isiUmur();
+      if (!d.length) { alert('Tidak ada data untuk di-download.'); return; }
+      muatExcel(function() {
+        var wb = XLSX.utils.book_new(), rt = document.getElementById('um-rt').value;
+        XLSX.utils.book_append_sheet(wb, lembarExcel([['Nama', 'Umur', 'Tanggal Lahir', 'Jenis Kelamin', 'RT', 'Hubungan', 'Kepala Keluarga', 'No HP', 'Alamat']].concat(d.map(function(w) {
+          return [w.o.nama, w.umur === null ? '' : w.umur, tglLokal(w.o.lahir), w.o.jk, w.k.rt, w.o.hub, w.k.kepala.nama, w.k.hp, w.k.alamat];
+        }))), umurPilih);
+        XLSX.writeFile(wb, 'Umur Warga ' + umurPilih + ' ' + (rt || 'RW 005') + '.xlsx');
+      });
     }
 
     // ===== LAHIR, MENINGGAL, PINDAH, DATANG =====

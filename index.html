@@ -744,7 +744,13 @@ body.di-obrolan main{padding-bottom:0;}
           <option value="Pengumuman">Pengumuman</option>
           <option value="Kegiatan">Kegiatan</option>
           <option value="Galeri">Galeri</option>
+          <option value="Instagram">Instagram</option>
         </select>
+      </div>
+      <div id="container-instagram" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Terbaru dari Instagram</h3>
+        <div id="bingkai-instagram"></div>
+        <a href="https://www.instagram.com/aditimrw05/" target="_blank" rel="noopener noreferrer" class="block text-center py-2.5 rounded-xl border border-emerald-700 text-emerald-700 text-sm font-bold">Buka Instagram @aditimrw05</a>
       </div>
       <div id="container-kabar" class="grid md:grid-cols-2 gap-4 sm:gap-6"></div>
       <p class="text-[11px] text-slate-400 text-center">Kabar diterbitkan pengurus dengan izin keluarga. Ingin menyampaikan kabar? Hubungi pengurus RT Anda.</p>
@@ -6147,13 +6153,30 @@ if (elHp) elHp.textContent = portalData.marquee;
       '</div>';
     }
 
+    // ===== INSTAGRAM RW 05 (postingan terbaru, otomatis) =====
+    function tampilInstagram(f) {
+      document.getElementById('container-instagram').classList.toggle('hidden', f !== 'Semua' && f !== 'Instagram');
+      var box = document.getElementById('bingkai-instagram');
+      // Dimuat hanya saat menu Kabar dibuka, sekali saja
+      if (!box.firstChild && box.offsetWidth) box.innerHTML = '<iframe src="https://www.instagram.com/aditimrw05/embed/" title="Postingan terbaru Instagram RW 05" scrolling="no" class="w-full rounded-xl border border-slate-200 bg-white"></iframe>';
+      aturTinggiInstagram();
+    }
+
+    // Kepala profil + dua baris foto berbentuk kotak
+    function aturTinggiInstagram() {
+      var i = document.querySelector('#bingkai-instagram iframe');
+      if (i && i.offsetWidth) i.style.height = Math.ceil(i.offsetWidth * 2 / 3 + 162) + 'px';
+    }
+    window.addEventListener('resize', aturTinggiInstagram);
+
     function renderKabar() {
       var con = document.getElementById('container-kabar');
       if (!con) return;
       var fEl = document.getElementById('filter-kabar');
       var f = fEl ? fEl.value : 'Semua';
+      tampilInstagram(f);
       var list = kabarGabungan().filter(function(k) { return f === 'Semua' || k.jenis === f; });
-      con.innerHTML = list.length
+      con.innerHTML = f === 'Instagram' ? '' : list.length
         ? list.map(kartuKabar).join('')
         : '<div class="col-span-full py-10 text-center text-slate-400 text-xs bg-white rounded-2xl border border-slate-200">Belum ada kabar warga.</div>';
       renderBerandaTeaser();

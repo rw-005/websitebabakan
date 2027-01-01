@@ -695,6 +695,16 @@ body.di-obrolan main{padding-bottom:0;}
           <option value="RT 003">Pos RT 003</option>
         </select>
       </div>
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5 mb-5 space-y-3">
+        <h3 class="text-base font-bold text-slate-900">Absen Ronda</h3>
+        <div id="absen-isi">
+          <p class="text-sm text-slate-600 mb-3">Sudah di pos? Foto QR yang ditempel di pos, lalu tekan nama Anda.</p>
+          <label for="absen-foto" class="flex items-center justify-center gap-2 w-full min-h-[48px] rounded-xl bg-emerald-700 text-white text-sm font-bold cursor-pointer"><i class="ph ph-qr-code text-lg"></i> Foto QR di Pos</label>
+        </div>
+        <input type="file" id="absen-foto" accept="image/*" capture="environment" onchange="fotoQrAbsen(event)" class="sr-only">
+        <p id="absen-pesan" role="status" class="text-sm font-semibold text-slate-700 empty:hidden"></p>
+        <div id="absen-rekap"></div>
+      </div>
       <div id="container-ronda" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
     </section>
 
@@ -1036,6 +1046,7 @@ body.di-obrolan main{padding-bottom:0;}
           <button type="button" onclick="pindahTabAdmin('tab-ppob-adm')" id="btn-tab-ppob-adm" class="admin-tab-btn"><i class="ph ph-lightning"></i><span class="adm-label">Pesanan PPOB</span><span id="tab-badge-ppob" class="lencana hidden px-2 py-0.5 rounded-full text-xs font-bold bg-rose-600 text-white">0</span></button>
         </div><div class="adm-grup">Informasi untuk warga</div><div class="adm-grid">
           <button type="button" onclick="pindahTabAdmin('tab-tambah')" id="btn-tab-tambah" class="admin-tab-btn"><i class="ph ph-megaphone"></i><span class="adm-label">Pengumuman &amp; Ronda</span></button>
+          <button type="button" onclick="pindahTabAdmin('tab-absen-adm')" id="btn-tab-absen-adm" class="admin-tab-btn"><i class="ph ph-qr-code"></i><span class="adm-label">Absen Ronda</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-upload-ronda')" id="btn-tab-upload-ronda" class="admin-tab-btn"><i class="ph ph-moon-stars"></i><span class="adm-label">Upload Ronda</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-laporan-adm')" id="btn-tab-laporan-adm" class="admin-tab-btn"><i class="ph ph-file-text"></i><span class="adm-label">Laporan Kegiatan</span></button>
           <button type="button" onclick="pindahTabAdmin('tab-galeri-adm')" id="btn-tab-galeri-adm" class="admin-tab-btn"><i class="ph ph-images"></i><span class="adm-label">Galeri &amp; Dokumen</span></button>
@@ -1476,6 +1487,21 @@ body.di-obrolan main{padding-bottom:0;}
           <select id="adm-kel-saring" onchange="renderAdminKeluarga()" aria-label="Saring" class="text-xs bg-white border border-slate-300 rounded-xl p-2.5"><option value="">Semua</option><option>RT 001</option><option>RT 002</option><option>RT 003</option><option value="kurang">Belum lengkap</option></select>
         </div>
         <div id="adm-kel-list" class="space-y-2"></div>
+      </div>
+
+      <!-- TAB: ABSEN RONDA -->
+      <div id="panel-tab-absen-adm" class="admin-panel-content hidden space-y-3">
+        <div class="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
+          <h4 class="font-bold text-sm text-slate-900">QR untuk ditempel di pos</h4>
+          <p class="text-sm text-slate-600">Cetak ukuran A4. Kalau QR bocor, tekan Ganti QR, lalu cetak dan tempel yang baru.</p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="ab-unduh" onclick="unduhPosterQr()" disabled class="px-4 py-2.5 bg-emerald-700 disabled:opacity-40 text-white rounded-xl text-xs font-bold cursor-pointer">Download QR (PDF)</button>
+            <button type="button" onclick="gantiQrAbsen()" class="px-4 py-2.5 bg-white border border-rose-700 text-rose-700 rounded-xl text-xs font-bold cursor-pointer">Ganti QR</button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between gap-2"><h4 class="font-bold text-sm text-slate-900">Hasil absen</h4><button type="button" onclick="unduhExcelAbsen()" class="px-3 py-2 bg-white border border-emerald-700 text-emerald-700 rounded-xl text-xs font-bold cursor-pointer">Download Excel</button></div>
+        <div id="ab-sering"></div>
+        <div id="ab-list" class="space-y-2"></div>
       </div>
 
       <!-- TAB: UMUR WARGA -->
@@ -3305,6 +3331,7 @@ if (elHp) elHp.textContent = portalData.marquee;
       if (tabId === 'tab-keluarga-adm') muatAdminKeluarga();
       if (tabId === 'tab-mutasi-adm') bukaMutasi();
       if (tabId === 'tab-umur-adm') muatUmur();
+      if (tabId === 'tab-absen-adm') muatAdminAbsen();
       if (tabId === 'tab-suratdibuat-adm') muatSuratDibuat();
       if (tabId === 'tab-galeri-adm') renderAdminGaleri();
       if (tabId === 'tab-lapak-adm') renderAdminLapak();
@@ -5083,6 +5110,205 @@ if (elHp) elHp.textContent = portalData.marquee;
       }
       return d;
     }
+
+    // ===== ABSEN RONDA =====
+    var kodeQrAbsen = '', absenMalam = null, adminAbsen = null, absenSibuk = false;
+    var HTML_ABSEN_AWAL = document.getElementById('absen-isi').innerHTML;
+
+    function panggilAbsen(aksi, x, ok, gagal) {
+      var adm = aksi === 'adminAbsen' || aksi === 'ubahAbsen';
+      google.script.run.withSuccessHandler(ok).withFailureHandler(function(err) {
+        var p = (err && err.message) || 'Server tidak merespons. Coba lagi.';
+        if (/tidak dikenal/.test(p) || (!adm && /SESI_HABIS/.test(p))) p = 'Absen belum aktif. Pengurus perlu memasang Absen.gs dulu.';
+        else if (/SESI_HABIS/.test(p)) p = 'Sesi admin habis. Tutup panel, lalu masuk lagi.';
+        gagal(p);
+      }).penduduk(aksi, x || {}, adm ? tokenAdmin : '');
+    }
+
+    function pesanAbsen(t, salah) {
+      var e = document.getElementById('absen-pesan');
+      e.textContent = t || '';
+      e.classList.toggle('text-rose-700', !!salah);
+      e.classList.toggle('text-slate-700', !salah);
+    }
+
+    function muatPustaka(ada, url, sri, selesai, gagal) {
+      if (window[ada]) { selesai(); return; }
+      var t = document.createElement('script');
+      t.src = url; t.integrity = sri; t.crossOrigin = 'anonymous';
+      t.onload = selesai;
+      t.onerror = function() { t.remove(); gagal(); };
+      document.head.appendChild(t);
+    }
+
+    function muatRekapAbsen() {
+      panggilAbsen('rekapAbsen', {}, function(d) {
+        var a = d.sesi.slice(0, 5);
+        document.getElementById('absen-rekap').innerHTML = a.length ? '<div class="border-t border-slate-200 pt-3"><h4 class="text-sm font-bold text-slate-900 mb-1">Kehadiran</h4>' + a.map(function(s) {
+          return '<div class="flex items-center justify-between gap-2 py-1.5 text-sm"><span class="text-slate-700">' + esc(s.regu) + ', ' + esc(tanggalSurat(s.tgl)) + '</span><b class="shrink-0 text-emerald-800">' + s.hadir + ' dari ' + s.total + ' hadir</b></div>';
+        }).join('') + '</div>' : '';
+      }, function() {});
+    }
+
+    // Foto dicoba dalam beberapa ukuran supaya QR yang jauh atau buram tetap terbaca
+    function bacaQr(img) {
+      var c = document.createElement('canvas'), x = c.getContext('2d', { willReadFrequently: true });
+      var uk = [1000, 600, 1600, 400];
+      for (var i = 0; i < uk.length; i++) {
+        var r = Math.min(1, uk[i] / Math.max(img.naturalWidth, img.naturalHeight));
+        c.width = Math.round(img.naturalWidth * r); c.height = Math.round(img.naturalHeight * r);
+        x.drawImage(img, 0, 0, c.width, c.height);
+        var h = jsQR(x.getImageData(0, 0, c.width, c.height).data, c.width, c.height);
+        if (h && h.data) return h.data;
+      }
+      return '';
+    }
+
+    function fotoQrAbsen(e) {
+      var f = e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      pesanAbsen('Membaca QR...');
+      var sulit = function() { pesanAbsen('QR belum terbaca. Foto lebih dekat, lurus, dan terang, lalu coba lagi.', true); };
+      muatPustaka('jsQR', 'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', 'sha512-+mRnO4g3gIOjI5DJ5QZZ9GeXdN2a5rSc4Vhgigowv88YJtHMWhxw8j+F8Z7K0uX+1D9J3iJsry4goCRMJV0ltA==', function() {
+        var u = URL.createObjectURL(f), img = new Image();
+        img.onerror = function() { URL.revokeObjectURL(u); sulit(); };
+        img.onload = function() {
+          var t = bacaQr(img), m = /[?&]ronda=([a-f0-9]{16})\b/.exec(t);
+          URL.revokeObjectURL(u);
+          if (!t) { sulit(); return; }
+          if (!m) { pesanAbsen('Ini bukan QR absen ronda.', true); return; }
+          kodeQrAbsen = m[1];
+          pesanAbsen('Memuat nama petugas...');
+          panggilAbsen('bukaAbsen', { kode: kodeQrAbsen }, tampilAbsen, function(p) { pesanAbsen(p, true); });
+        };
+        img.src = u;
+      }, function() { pesanAbsen('Pembaca QR belum bisa dimuat. Periksa internet lalu coba lagi.', true); });
+    }
+
+    function pemilikHpAbsen(v) {
+      try {
+        if (v) localStorage.setItem('absen_ronda', JSON.stringify(v));
+        return JSON.parse(localStorage.getItem('absen_ronda') || 'null');
+      } catch (e) { return v || null; }
+    }
+
+    function tampilAbsen(d) {
+      absenMalam = d;
+      pesanAbsen('');
+      document.getElementById('absen-isi').innerHTML = d.regu.map(function(r, i) {
+        var n = r.orang.filter(function(o) { return o.jam; }).length;
+        return '<div class="mb-4"><div class="flex items-center justify-between gap-2 mb-1"><b class="text-sm text-slate-900">' + esc(r.regu) + ', Pos ' + esc(r.pos) + '</b><b class="shrink-0 text-sm text-emerald-800">' + n + ' dari ' + r.orang.length + ' hadir</b></div>' +
+          '<p class="text-sm text-slate-600 mb-2">Tekan nama Anda. Teman yang tidak membawa HP bisa diabsenkan dari sini.</p><div class="space-y-1.5">' + r.orang.map(function(o, j) {
+            return '<button type="button" onclick="absenkan(' + i + ',' + j + ')"' + (o.jam ? ' disabled' : '') + ' class="w-full min-h-[46px] px-3 rounded-xl border flex items-center justify-between gap-2 text-left text-sm font-semibold ' + (o.jam ? 'border-emerald-200 bg-emerald-50 text-emerald-900' : 'border-slate-300 bg-white text-slate-900 cursor-pointer') + '"><span class="break-words min-w-0">' + esc(o.nama) + '</span><span class="shrink-0 text-xs font-bold">' + (o.jam ? 'Hadir ' + esc(o.jam) : 'Absen') + '</span></button>';
+          }).join('') + '</div></div>';
+      }).join('') + '<button type="button" onclick="tutupAbsen()" class="w-full min-h-[46px] rounded-xl border border-emerald-700 text-emerald-700 text-sm font-bold cursor-pointer">Selesai</button>';
+    }
+
+    function tutupAbsen() {
+      kodeQrAbsen = ''; absenMalam = null;
+      document.getElementById('absen-isi').innerHTML = HTML_ABSEN_AWAL;
+      pesanAbsen('');
+      muatRekapAbsen();
+    }
+
+    function absenkan(i, j) {
+      if (absenSibuk) return;
+      var r = absenMalam.regu[i], nama = r.orang[j].nama, hp = pemilikHpAbsen();
+      var lain = hp && hp.tgl === absenMalam.tgl && hp.nama !== nama;
+      if (!confirm(lain ? 'Absenkan ' + nama + ' lewat HP ini? Pastikan orangnya ada di pos.' : 'Absen hadir atas nama ' + nama + '?')) return;
+      if (!lain) hp = { tgl: absenMalam.tgl, nama: nama };
+      absenSibuk = true;
+      pesanAbsen('Menyimpan absen ' + nama + '...');
+      panggilAbsen('absen', { kode: kodeQrAbsen, pos: r.pos, regu: r.regu, nama: nama, lewat: hp.nama }, function(d) {
+        absenSibuk = false;
+        if (!lain) pemilikHpAbsen(hp);
+        tampilAbsen(d);
+        pesanAbsen(nama + ' sudah tercatat hadir. Terima kasih.');
+      }, function(p) { absenSibuk = false; pesanAbsen(p, true); });
+    }
+
+    function muatAdminAbsen(ganti) {
+      document.getElementById('ab-unduh').disabled = true;
+      document.getElementById('ab-list').innerHTML = '<p class="text-sm text-slate-600">Memuat data...</p>';
+      panggilAbsen('adminAbsen', { ganti: !!ganti }, function(d) {
+        renderAdminAbsen(d);
+        if (ganti) alert('QR sudah diganti. Download dan tempel yang baru, karena QR lama tidak berlaku lagi.');
+      }, function(p) { document.getElementById('ab-list').innerHTML = '<p class="text-sm text-rose-700">' + esc(p) + '</p>'; });
+    }
+
+    function gantiQrAbsen() {
+      if (confirm('Ganti QR? QR yang sudah ditempel tidak akan berlaku lagi.')) muatAdminAbsen(true);
+    }
+
+    function renderAdminAbsen(d) {
+      var buka = [].map.call(document.querySelectorAll('#ab-list details[open]'), function(e) { return e.getAttribute('data-k'); });
+      adminAbsen = d;
+      document.getElementById('ab-unduh').disabled = false;
+      var hitung = {};
+      d.sesi.forEach(function(s) { s.orang.forEach(function(o) { if (!o.jam) { var k = o.nama + ' (' + s.regu + ')'; hitung[k] = (hitung[k] || 0) + 1; } }); });
+      var sering = Object.keys(hitung).filter(function(k) { return hitung[k] > 1; }).sort(function(a, b) { return hitung[b] - hitung[a]; });
+      document.getElementById('ab-sering').innerHTML = sering.length ? '<details class="bg-white border border-slate-200 rounded-xl p-3"><summary class="text-sm font-bold text-slate-900 cursor-pointer">Tidak hadir 2 kali atau lebih (' + sering.length + ' orang)</summary><div class="mt-2 text-sm text-slate-700">' + sering.map(function(k) { return '<div class="flex justify-between gap-2 py-1"><span>' + esc(k) + '</span><b>' + hitung[k] + ' kali</b></div>'; }).join('') + '</div></details>' : '';
+      document.getElementById('ab-list').innerHTML = d.sesi.length ? d.sesi.map(function(s, i) {
+        var k = s.tgl + s.pos + s.regu;
+        return '<details data-k="' + esc(k) + '"' + (buka.indexOf(k) >= 0 ? ' open' : '') + ' class="bg-white border border-slate-200 rounded-xl p-3"><summary class="text-sm font-bold text-slate-900 cursor-pointer">' + esc(s.regu) + ', ' + esc(tanggalSurat(s.tgl)) + ': ' + s.hadir + ' dari ' + s.total + ' hadir</summary><div class="mt-2">' + s.orang.map(function(o, j) {
+          return '<div class="border-t border-slate-200 py-2 flex items-center justify-between gap-2"><div class="min-w-0 text-sm"><b class="text-slate-900 break-words">' + esc(o.nama) + '</b><div class="text-xs ' + (o.jam ? 'text-emerald-800' : 'text-rose-700') + '">' + (o.jam ? 'Hadir ' + esc(o.jam) + (o.lewat ? ', diabsenkan ' + esc(o.lewat) : '') : 'Tidak absen') + '</div></div><button type="button" onclick="ubahAbsen(' + i + ',' + j + ',this)" class="shrink-0 px-3 py-2 border border-slate-300 rounded-lg text-xs font-bold text-slate-800 cursor-pointer">' + (o.jam ? 'Batalkan' : 'Tandai hadir') + '</button></div>';
+        }).join('') + '</div></details>';
+      }).join('') : '<p class="text-sm text-slate-600">Belum ada ronda yang diabsen.</p>';
+    }
+
+    function ubahAbsen(i, j, btn) {
+      var s = adminAbsen.sesi[i], o = s.orang[j];
+      if (o.jam && !confirm('Batalkan kehadiran ' + o.nama + '?')) return;
+      btn.disabled = true;
+      panggilAbsen('ubahAbsen', { tgl: s.tgl, pos: s.pos, regu: s.regu, nama: o.nama, hadir: !o.jam }, renderAdminAbsen, function(p) { btn.disabled = false; alert(p); });
+    }
+
+    function unduhExcelAbsen() {
+      if (!adminAbsen || !adminAbsen.sesi.length) { alert('Belum ada absen untuk di-download.'); return; }
+      muatExcel(function() {
+        var b = [['Tanggal', 'Pos', 'Regu', 'Nama', 'Kehadiran', 'Jam', 'Diabsenkan Oleh']], wb = XLSX.utils.book_new();
+        adminAbsen.sesi.forEach(function(s) { s.orang.forEach(function(o) { b.push([tglLokal(s.tgl), s.pos, s.regu, o.nama, o.jam ? 'Hadir' : 'Tidak absen', o.jam, o.lewat]); }); });
+        XLSX.utils.book_append_sheet(wb, lembarExcel(b), 'Absen Ronda');
+        XLSX.writeFile(wb, 'Absen Ronda RW 005.xlsx');
+      });
+    }
+
+    function unduhPosterQr() {
+      var gagal = function() { alert('Poster belum bisa dibuat. Periksa internet lalu coba lagi.'); };
+      muatPembuatPdf(function() {
+        muatPustaka('qrcode', 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', 'sha512-6WOG76AXc8rlgtGYLGhDg7lIzZG2Cc+VrSamvgpeBYgxauGuoMua6uKll4OsZ0JvVSt12lRX/9uCmXzkt3/wfg==', function() {
+          var q = qrcode(0, 'M');
+          q.addData('https://portal.babakantengah.web.id/?ronda=' + adminAbsen.kode); q.make();
+          var d = new window.jspdf.jsPDF({ unit: 'mm', format: 'a4' }), n = q.getModuleCount(), uk = 120 / n;
+          var tulis = function(t, y, besar, tebal) { d.setFont('helvetica', tebal ? 'bold' : 'normal'); d.setFontSize(besar); d.text(t, 105, y, { align: 'center' }); };
+          d.addImage(LOGO_SURAT, 'JPEG', 90, 14, 30, 30);
+          d.setTextColor(20, 63, 44);
+          tulis('ABSEN RONDA', 62, 40, true);
+          tulis('RW 005 Babakan Tengah', 72, 18);
+          d.setFillColor(0, 0, 0);
+          // Kotak sebaris digabung supaya tidak ada garis tipis di antaranya
+          for (var b = 0; b < n; b++) for (var k = 0; k < n; k++) {
+            if (!q.isDark(b, k)) continue;
+            var a = k; while (k + 1 < n && q.isDark(b, k + 1)) k++;
+            d.rect(45 + a * uk, 84 + b * uk, (k - a + 1) * uk, uk + 0.03, 'F');
+          }
+          d.setTextColor(0, 0, 0);
+          tulis('1. Buka portal.babakantengah.web.id', 224, 19, true);
+          tulis('2. Masuk menu Ronda', 236, 19, true);
+          tulis('3. Tekan "Foto QR di Pos", lalu foto QR ini', 248, 19, true);
+          tulis('4. Tekan nama Anda', 260, 19, true);
+          tulis('Absen dibuka malam ronda, jam 18.00 sampai 06.00', 276, 13);
+          d.save('QR Absen Ronda RW 005.pdf');
+        }, gagal);
+      }, gagal);
+    }
+
+    // QR difoto pakai kamera biasa: buka menu Ronda, kodenya dibuang dari alamat
+    if (/[?&]ronda=/.test(location.search)) window.addEventListener('load', function() {
+      try { history.replaceState(history.state, '', location.pathname); } catch (e) {}
+      setTimeout(function() { pindahHalaman('ronda'); }, 0);
+    });
 
     // ===== UMUR WARGA =====
     var KELOMPOK_UMUR = [['Balita', 0, 4], ['Anak', 5, 11], ['Remaja', 12, 17], ['Pemuda', 18, 25], ['Dewasa', 26, 59], ['Lansia', 60, 120]];
@@ -7021,6 +7247,7 @@ pindahHalaman = function(id, isBackAction) {
   _pindahHalamanAsli(id, isBackAction);
   if (id === 'warga') muatDaftarWarga();
   if (id === 'keuangan') muatKeuangan();
+  if (id === 'ronda') muatRekapAbsen();
   updateBottomNav(id);
 };
 // Pindahkan blok ke halaman menu saat di HP, kembalikan saat di laptop

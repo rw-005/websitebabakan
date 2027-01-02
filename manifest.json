@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Portal Warga RW 05 Babakan Tengah",
+  "short_name": "RW 05",
+  "description": "Jadwal dan absen ronda, kas, surat, pengumuman, dan kabar warga RW 05 Babakan Tengah.",
+  "lang": "id",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#143F2C",
+  "theme_color": "#143F2C",
+  "icons": [
+    {
+      "src": "/ikon-rw05.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/ikon-aplikasi.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
